@@ -67,6 +67,15 @@ class Sale < ApplicationRecord
     self.cancelled
   end
 
+  def cancel
+    ActiveRecord::Base.transaction do
+      self.cancelled = true
+      self.revert_items_stock
+      self.total = 0.0
+    end
+  end
+
+  # Crea un hash para unificar dentro de una misma venta a todos los discos iguales dentro del mismo item.
   def group_items
     hash = Hash.new(0)
     items.each do |item|
@@ -75,6 +84,9 @@ class Sale < ApplicationRecord
     hash
   end
 
+  # Antes de validar (before_validation), se unifican todos los discos iguales bajo el mismo item.
+  # Para eso primero hay que borrar los items que fueron buildeados o persistidos,
+  # y luego reemplazados por los items unificados en grouped_items.
   def unify_items
     grouped_items = group_items()
 

@@ -45,13 +45,11 @@ class Backstore::SalesController < ApplicationController
 
   # PATCH/PUT /sales/1 or /sales/1.json
   def update
-    # WIP !!!
-    # NO ESTOY PUDIENDO MANEJAR EL EDIT DE LAS VENTAS
-    # PARA ELIMINAR UN DISCO DE UNA VENTA YA EXISTENTE
-    # PUEDO BAJAR Y SUBIRLE EL STOCK
-    # PUEDO AGREGAR NUEVOS DISCOS
-    # PERO ELIMINAR UNO QUE YA ESTÁ PERSISTIDO ES UN DOLOR DE CABEZA
-    # CONSULTAR?
+
+    #
+    # NO SE EDITAN VENTAS. NO SE PIDE.
+    # EN VEZ DE EDITAR, SE CANCELA Y SE HACE UNA NUEVA.
+    #
 
     ActiveRecord::Base.transaction do
       # @sale.destroy_all_items
@@ -92,7 +90,6 @@ class Backstore::SalesController < ApplicationController
 
   # DELETE /sales/1 or /sales/1.json
   def destroy
-    # authorize! :destroy, @sale
 
     # Verificar que no esté ya cancelada
     if @sale.cancelled?
@@ -101,21 +98,16 @@ class Backstore::SalesController < ApplicationController
       return
     end
 
-    ActiveRecord::Base.transaction do
-      @sale.cancelled = true
+    @sale.cancel
 
-      @sale.revert_items_stock
-      @sale.total = 0.0
-
-      if @sale.save
-        flash[:notice] = "Venta cancelada exitosamente"
-        redirect_to backstore_sale_path(@sale)
-      else
-        flash[:error] = "No se pudo cancelar la venta: #{@sale.errors.full_messages.join(', ')}"
-        redirect_to backstore_sale_path(@sale)
-        raise ActiveRecord::Rollback
-      end
+    if @sale.save
+      flash[:notice] = "Venta cancelada exitosamente"
+      redirect_to backstore_sale_path(@sale)
+    else
+      flash[:error] = "No se pudo cancelar la venta: #{@sale.errors.full_messages.join(', ')}"
+      redirect_to backstore_sale_path(@sale)
     end
+
   end
 
   def set_available_disks
