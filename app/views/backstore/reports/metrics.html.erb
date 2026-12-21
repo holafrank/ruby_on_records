@@ -10,6 +10,7 @@
 
 </div>
   <br>
+
 <div id="general-sales-metrics" class="container">
 
   <div id="recaudacion-por-periodo">
@@ -18,7 +19,7 @@
 
     <button>Seleccionar período</button>
 
-    <%= line_chart @data %>
+    <%= line_chart @data_recaudacion_por_periodo %>
     <br>
         <p>• Total recaudado en el período (...) a (...) $[...]</p>
     <br>
@@ -30,7 +31,7 @@
 
     <button>Seleccionar período</button>
 
-    <%= line_chart @data %>
+    <%= line_chart @data_cantidad_de_ventas_por_periodo %>
     <br>
         <p>• Total de ventas realizadas en el período (...) a (...) $[...]</p>
     <br>
@@ -40,7 +41,7 @@
 
     <button>Seleccionar período</button>
 
-    <%= line_chart @data %>
+    <%= line_chart @data_promedio_de_importe_por_venta %>
     <br>
         <p>• Total de productos vendidos en el período (...) a (...) $[...]</p>
     <br>
@@ -53,7 +54,7 @@
 
         <button>Seleccionar período</button>
 
-        <%= bar_chart @data %>
+        <%= bar_chart @data_cantidad_de_productos_vendidos %>
     </div>
 
 </div>
