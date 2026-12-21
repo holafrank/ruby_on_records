@@ -25,7 +25,6 @@ class Backstore::SalesController < ApplicationController
   def create
       @sale = Sale.new(sale_params)
       @sale.user = current_user
-
       if @sale.save
         flash[:notice] = "Venta creada exitosamente"
         redirect_to backstore_sale_path(@sale)
@@ -45,12 +44,10 @@ class Backstore::SalesController < ApplicationController
       redirect_to backstore_sale_path(@sale)
       return
     end
-
     if @sale.cancel
       flash[:notice] = "Venta cancelada exitosamente"
       redirect_to backstore_sale_path(@sale)
     else
-
       flash[:error] = "No se pudo cancelar la venta. #{@sale.errors.full_messages.join(', ')}"
       redirect_to backstore_sale_path(@sale)
     end

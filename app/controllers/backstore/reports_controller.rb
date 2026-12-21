@@ -47,28 +47,23 @@ class Backstore::ReportsController < ApplicationController
   end
 
   def metrics
-     # Llega parámetro del período a analizar
-     # case params[:period]
-     # when "last_week"
-     # ...
-     # when "last_month"
-     # ...
-     # when "last_three_months"
-     # ...
-     # when "last_six_months"
-     # ...
-     # when "last_year"
-     # ...
-     # else
-     # ... "all_time"
-     # end
+    # •  Total recaudado en un período
+    case params[:period]
+    when "last_week"
+      @data_recaudacion_por_periodo = @sales.last_week_income
+    when "last_month"
+      @data_recaudacion_por_periodo = @sales.last_month_income
+    when "last_three_months"
+      @data_recaudacion_por_periodo = @sales.last_three_months_income
+    when "last_six_months"
+      @data_recaudacion_por_periodo = @sales.last_six_months_income
+    when "last_year"
+      @data_recaudacion_por_periodo = @sales.last_year_income
+    else
+      # default = "all_time"
+      @data_recaudacion_por_periodo = @sales.all_time_income
+    end
 
-     # Métricas obligatorias
-
-     # •  Total recaudado en un período
-     @data_recaudacion_por_periodo = @sales.all_time_income
-     puts "@sales.all_time_income: #{@sales.all_time_income}"
-     # period_income
 
      # •  Cantidad de ventas realizadas
      @data_cantidad_de_ventas_por_periodo = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }

@@ -19,11 +19,17 @@ h4 {
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
+label-title {
+    color: #0e1312;
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+}
+
 label {
     color: #0e1312;
-    font-family:
-        "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
-        "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+    font-family: monospace;
+    font-size: 18px;
 }
 
 p {
