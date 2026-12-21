@@ -25,8 +25,8 @@ class Backstore::SalesController < ApplicationController
   def create
       @sale = Sale.new(sale_params)
       @sale.user = current_user
+
       if @sale.save
-        @sale.decrease_items_stock
         flash[:notice] = "Venta creada exitosamente"
         redirect_to backstore_sale_path(@sale)
       else
@@ -39,7 +39,6 @@ class Backstore::SalesController < ApplicationController
 
   # DELETE /sales/1 or /sales/1.json
   def destroy
-
     # Verificar que no esté ya cancelada
     if @sale.cancelled?
       flash[:warning] = "Esta venta ya está cancelada"
@@ -47,16 +46,14 @@ class Backstore::SalesController < ApplicationController
       return
     end
 
-    @sale.cancel
-
-    if @sale.save
+    if @sale.cancel
       flash[:notice] = "Venta cancelada exitosamente"
       redirect_to backstore_sale_path(@sale)
     else
-      flash[:error] = "No se pudo cancelar la venta: #{@sale.errors.full_messages.join(', ')}"
+
+      flash[:error] = "No se pudo cancelar la venta. #{@sale.errors.full_messages.join(', ')}"
       redirect_to backstore_sale_path(@sale)
     end
-
   end
 
   def set_available_disks

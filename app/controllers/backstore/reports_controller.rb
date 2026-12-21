@@ -2,69 +2,68 @@ class Backstore::ReportsController < ApplicationController
   before_action :authorize_user
   before_action :set_sales
 
-# Funcionalidades requeridas
-# El módulo de reportes deberá incluir:
-#
-# Métricas obligatorias
-# •  Total recaudado en un período
-# •  Cantidad de ventas realizadas
-# •  Promedio de importe por venta
-# •  Cantidad de productos vendidos
-#
-# Análisis de ventas
-# • Ventas por tipo de producto (CD / Vinilo)
-# • Ventas por género musical
-# • Top 5 productos más vendidos
-#
-# Visualizaciones (gráficos)
-# Se deberán incluir al menos:
-# • Gráfico de líneas → evolución de ventas en el tiempo
-# • Gráfico de barras → productos más vendidos
-# • Gráfico de torta o donut → distribución por tipo o género
-#
-# Filtros obligatorios
-# El usuario debe poder filtrar los reportes por:
-# • Fecha desde / hasta
-# • Tipo de producto
-# • Género
-# • (Opcional recomendado) empleado que realizó la venta
-# Consideraciones importantes
-# • No deben incluirse ventas canceladas en los cálculos
-# • Los datos deben provenir exclusivamente del sistema desarrollado
-# • Debe existir una sección de reportes separada de la gestión de ventas
-# • Los gráficos deben ser claros, legibles y correctamente rotulados
-# • Se deben mostrar tanto valores numéricos como visuales
-#
-# Requisitos de entrega
-# • Datos de prueba (seed) que permitan visualizar correctamente los reportes
-# • README explicando:
-#   • cómo acceder al módulo
-#   • qué métricas se muestran
-#   • cómo generar datos de prueba
-#
+  # Funcionalidades requeridas
+  # El módulo de reportes deberá incluir:
+  #
+  # Métricas obligatorias
+  # •  Total recaudado en un período
+  # •  Cantidad de ventas realizadas
+  # •  Promedio de importe por venta
+  # •  Cantidad de productos vendidos
+  #
+  # Análisis de ventas
+  # • Ventas por tipo de producto (CD / Vinilo)
+  # • Ventas por género musical
+  # • Top 5 productos más vendidos
+  #
+  # Visualizaciones (gráficos)
+  # Se deberán incluir al menos:
+  # • Gráfico de líneas → evolución de ventas en el tiempo
+  # • Gráfico de barras → productos más vendidos
+  # • Gráfico de torta o donut → distribución por tipo o género
+  #
+  # Filtros obligatorios
+  # El usuario debe poder filtrar los reportes por:
+  # • Fecha desde / hasta
+  # • Tipo de producto
+  # • Género
+  # • (Opcional recomendado) empleado que realizó la venta
+  # Consideraciones importantes
+  # • No deben incluirse ventas canceladas en los cálculos
+  # • Los datos deben provenir exclusivamente del sistema desarrollado
+  # • Debe existir una sección de reportes separada de la gestión de ventas
+  # • Los gráficos deben ser claros, legibles y correctamente rotulados
+  # • Se deben mostrar tanto valores numéricos como visuales
+  #
+  # Requisitos de entrega
+  # • Datos de prueba (seed) que permitan visualizar correctamente los reportes
+  # • README explicando:
+  #   • cómo acceder al módulo
+  #   • qué métricas se muestran
+  #   • cómo generar datos de prueba
+  #
 
   def index
   end
 
   def metrics
+     # Llega parámetro del período a analizar
+     # case params[:period]
+     # when "last_week"
+     # ...
+     # when "last_month"
+     # ...
+     # when "last_three_months"
+     # ...
+     # when "last_six_months"
+     # ...
+     # when "last_year"
+     # ...
+     # else
+     # ... "all_time"
+     # end
 
-    # Llega parámetro del período a analizar
-    # case params[:period]
-    # when "last_week"
-    # ...
-    # when "last_month"
-    # ...
-    # when "last_three_months"
-    # ...
-    # when "last_six_months"
-    # ...
-    # when "last_year"
-    # ...
-    # else
-    # ... "all_time"
-    # end
-
-    # Métricas obligatorias
+     # Métricas obligatorias
 
      # •  Total recaudado en un período
      @data_recaudacion_por_periodo = @sales.all_time_income
@@ -72,22 +71,21 @@ class Backstore::ReportsController < ApplicationController
      # period_income
 
      # •  Cantidad de ventas realizadas
-     @data_cantidad_de_ventas_por_periodo = {'2026-01-01' => 5, '2026-02-01' => 8, '2026-03-01' => 12, '2026-04-01' => 15, '2026-05-01' => 10, '2026-06-01' => 9}
+     @data_cantidad_de_ventas_por_periodo = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
      # period_sales_count
 
      # •  Promedio de importe por venta
-     @data_promedio_de_importe_por_venta = {'2026-01-01' => 5, '2026-02-01' => 8, '2026-03-01' => 12, '2026-04-01' => 15, '2026-05-01' => 10, '2026-06-01' => 9}
+     @data_promedio_de_importe_por_venta = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
      # Luego de calcular los anteriores poner en variables para hacer:
      # period_income / period_sales_count
 
      # •  Cantidad de productos vendidos
-     @data_cantidad_de_productos_vendidos = {'2026-01-01' => 5, '2026-02-01' => 8, '2026-03-01' => 12, '2026-04-01' => 15, '2026-05-01' => 10, '2026-06-01' => 9}
-     # period_products_sold
-
+     @data_cantidad_de_productos_vendidos = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+    # period_products_sold
   end
 
   def analysis
-    @data = {'2026-01-01' => 5, '2026-02-01' => 8, '2026-03-01' => 12, '2026-04-01' => 15, '2026-05-01' => 10, '2026-06-01' => 9}
+    @data = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
   end
 
   private

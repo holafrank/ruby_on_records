@@ -39,7 +39,7 @@ class Sale < ApplicationRecord
 
   # === Callbacks === #
   before_validation :set_defaults, :unify_items
-  before_save :calculate_total
+  before_save :calculate_total, :decrease_items_stock
   after_save :calculate_total_reload
 
 
@@ -113,7 +113,12 @@ class Sale < ApplicationRecord
       self.cancelled = true
       self.revert_items_stock
       self.total = 0.0
+      save!
     end
+    true
+    rescue ActiveRecord::RecordInvalid => e
+      errors.add(:base, "#{e.message}")
+      false
   end
 
   # Crea un hash para unificar dentro de una misma venta a todos los discos iguales dentro del mismo item.
