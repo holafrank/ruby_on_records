@@ -183,6 +183,11 @@ disk.cover.attach(
   filename: "alma-de-diamante.jpeg",
   content_type: "image/jpeg"
 )
+disk.audio_sample.attach(
+  io: File.open(Rails.root.join("app/assets/audios/have-a-cigar.mp3")),
+  filename: "digital-ayatollah.mp3",
+  content_type: "audio/mpeg"
+)
 disk.save!
 
 
@@ -263,7 +268,7 @@ gerente  = User.find_by!(email: "gerente@rubyonrecords.com")
 
 chaka  = Client.find_by!(name: "Chaka")
 wallas = Client.find_by!(name: "Wallas")
-pink = Client.find_by!(name:"Mr. Pink")
+pink = Client.find_by!(name: "Mr. Pink")
 
 sale = Sale.new(
   user: empleado,
@@ -307,7 +312,7 @@ sale = Sale.new(
   items: [
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1),
-    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
   ]
 )
 sale.save!
