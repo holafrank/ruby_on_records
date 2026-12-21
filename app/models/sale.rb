@@ -53,6 +53,47 @@ class Sale < ApplicationRecord
 
   scope :all_sales_with_disk, ->(disk_id) { joins(:items).where(items: { disk_id: disk_id }) }
 
+  # === Scopes - Períodos === #
+
+  # Ultima semana
+  scope :last_week_sales, -> { valid_sales.group_by_day(:created_at, range: 1.weeks.ago.midnight..Time.now) }
+  # Ultimo mes
+  scope :last_month_sales, -> { valid_sales.group_by_day(:created_at, range: 1.months.ago.midnight..Time.now) }
+  # Ultimo trimestre
+  scope :last_three_months_sales, -> { valid_sales.group_by_month(:created_at, range: 3.months.ago.midnight..Time.now) }
+  # Ultimos seis meses
+  scope :last_six_months_sales, -> { valid_sales.group_by_month(:created_at, range: 6.months.ago.midnight..Time.now) }
+  # Ultimo año
+  scope :last_year_sales, -> { valid_sales.group_by_month(:created_at, range: 1.years.ago.midnight..Time.now) }
+  # Historico
+  scope :all_time_sales, -> { valid_sales.group_by_month(:created_at) }
+
+  # === Scopes - Métricas === #
+
+  # data: @data_recaudacion_por_periodo
+  scope :last_week_income, -> { last_week_sales.sum(:total) }
+  scope :last_month_income, -> { last_month_sales.sum(:total) }
+  scope :last_three_months_income, -> { last_three_months_sales.sum(:total) }
+  scope :last_six_months_income, -> { last_six_months_sales.sum(:total) }
+  scope :last_year_income, -> { last_year_sales.sum(:total) }
+  scope :all_time_income, -> { all_time_sales.sum(:total) }
+
+  # data: @data_cantidad_de_ventas_por_periodo
+  scope :last_week_sales_count, -> { last_week_sales.count }
+  scope :last_month_sales_count, -> { last_month_sales.count }
+  scope :last_three_months_income, -> { last_three_months_sales.count }
+  scope :last_six_months_sales_count, -> { last_six_months_sales.count }
+  scope :last_year_sales_count, -> { last_year_sales.count }
+  scope :all_time_sales_count, -> { all_time_sales.count }
+
+  # data: @data_cantidad_de_productos_vendidos
+  scope :last_week_products_sold, -> { last_week_sales.items.sum(:amount) }
+  scope :last_month_products_sold, -> { last_month_sales.items.sum(:amount) }
+  scope :last_three_months_income, -> { last_three_months_sales.items.sum(:amount) }
+  scope :last_six_months_products_sold, -> { last_six_months_sales.items.sum(:amount) }
+  scope :last_year_products_sold, -> { last_year_sales.items.sum(:amount) }
+  scope :all_time_products_sold, -> { all_time_sales.items.sum(:amount) }
+
   # === Métodos de instancia === #
 
   def sale_contents

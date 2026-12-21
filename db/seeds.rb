@@ -54,7 +54,7 @@ year: 1991,
 description: "Este fue el segundo trabajo de Prince en ser lanzado oficialmente junto a The New Power Generation. Diamonds and Pearls presenta una fusión de estilos musicales, desde el funk y el soul hasta el rock y baladas.",
 artist: "The New Power Generation",
 price: 25_000,
-stock: 100,
+stock: 120,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Pop")
@@ -73,7 +73,7 @@ year: 1969,
 description: "El primer álbum en solitario de Janis Joplin fue un movimiento muy arriesgado. Había conseguido el éxito comercial y crítico con 'Cheap Thrills' y ahora la Bruja Cósmica se alejaba de los sonidos ácidos y psicodélicos de su anterior banda -Big Brother & The Holding Company- y se adentraba en pasajes más propios del Soul y el Blues.",
 artist: "Janis Joplin",
 price: 20_000,
-stock: 50,
+stock: 70,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Blues")
@@ -91,7 +91,7 @@ year: 2015,
 description: "The Red es el primer álbum de estudio del grupo femenino surcoreano Red Velvet. El concepto del álbum se centra únicamente en la imagen «Red» del grupo, donde muestran su imagen vívida y osada.",
 artist: "Red Velvet",
 price: 35_000,
-stock: 200,
+stock: 220,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Pop")
@@ -110,7 +110,7 @@ year: 2007,
 description: "El lanzamiento de este álbum estuvo precedido por el lanzamiento de Ruby, el primer sencillo del álbum. Al igual que el álbum debut de la banda, Employment, Yours Truly, Angry Mob fue producido, una vez más por Stephen Street, siendo este disco, con respecto a las letras, más oscuro y con más conciencia social que el anterior, con canciones que tratan de temas tales como los crímenes, la violencia y la fama.",
 artist: "Kaiser Chiefs",
 price: 15_000,
-stock: 50,
+stock: 70,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Indie")
@@ -151,7 +151,7 @@ year: 2001,
 description: "Jessico es el sexto álbum de estudio de la banda argentina Babasónicos. El disco significó para la banda la entrada a la lista de los grupos más importantes de la Argentina, en el momento donde había ocurrido una crisis en diciembre de 2001 en el país. Jessico está considerado como el #16 entre los 100 mejores álbumes del rock argentino según la lista de la revista Rolling Stone.",
 artist: "Babasónicos",
 price: 20_000,
-stock: 200,
+stock: 220,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Rock argentino")
@@ -191,7 +191,7 @@ year: 2010,
 description: "Por Nehuén Gusmerotti: 'Los temas de este disco están plagados de historias. Historias colectadas por la banda en años de caminos, de recitales, de viajes por todo nuestro país. Tuvo en su génesis la llegada de los nuevos tiempos y la reivindicación de un pasado de sueños y de ingenuidad(...). En este verdadero himno zeppeliano la banda vuelve a sus orígenes, a la ingenuidad y frescura de un movimiento naciente como era nuestro rock en esos años.'",
 artist: "Divididos",
 price: 35_000,
-stock: 200,
+stock: 230,
 format: "CD",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Rock argentino")
@@ -255,9 +255,407 @@ Client.create!(
   contact: "pink_float@mail.com"
 )
 
+
+# === Ventas === #
+
+empleado = User.find_by!(email: "empleado@rubyonrecords.com")
+gerente  = User.find_by!(email: "gerente@rubyonrecords.com")
+
+chaka  = Client.find_by!(name: "Chaka")
+wallas = Client.find_by!(name: "Wallas")
+pink = Client.find_by!(name:"Mr. Pink")
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2),
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2024-11-08 16:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2024-12-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2024-12-23 13:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1),
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2024-12-18 19:55"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-01-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-02-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-02-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 2),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-03-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-03-18 10:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2),
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-03-20 10:30"))
+
+sale = Sale.new(
+  user: gerente,
+  client: chaka,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-05-20 16:55"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 3)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-04-18 16:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-06-08 16:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: chaka,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-06-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-07-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-08-15 16:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-09-09 15:45"))
+
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-10-09 15:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-11-08 15:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-12-09 15:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 2),
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
+    Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2025-12-29 15:45"))
+
+
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "The Red"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-03-08 16:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-03-08 16:43"))
+
+sale = Sale.new(
+  user: empleado,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-03-09 10:45"))
+
+sale = Sale.new(
+  user: empleado,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-04-04 13:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-04-08 14:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: chaka,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 2)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-04-18 16:55"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-04-08 16:43"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-06-08 16:43"))
+
+sale = Sale.new(
+  user: empleado,
+  client: pink,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-06-18 16:43"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
+    Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-08-08 15:45"))
+
+
+sale = Sale.new(
+  user: gerente,
+  client: chaka,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-09-18 17:45"))
+
+sale = Sale.new(
+  user: gerente,
+  client: wallas,
+  cancelled: false,
+  items: [
+    Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 3),
+    Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
+  ]
+)
+sale.save!
+sale.update!(created_at: Time.zone.parse("2026-11-08 16:45"))
+
+
 p "* * * * * * * * * * * * * * * "
 p "* * * #{Genre.count} géneros creados * * *"
 p "* * * #{Disk.count} discos creados * * *"
 p "* * * #{User.count} usuarios creados * * *"
 p "* * * #{Client.count} clientes creados * * *"
+p "* * * #{Sale.count} ventas creadas * * *"
 p "* * * * * * * * * * * * * * * "
