@@ -7,6 +7,11 @@
 
   <div id="sales-table" class="container">
   <table class="table-custom">
+    <div class="container">
+        <div style="font-family: monospace; color: #1343a0;" role="group">
+            <%= paginate @sales %>
+        </div>
+    </div>
     <thead style="background-color: #b92621">
       <tr>
         <th scope="col">

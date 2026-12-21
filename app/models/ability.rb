@@ -43,7 +43,7 @@ class Ability
     # Puede editar sólo sus propios datos.
     if user.employee?
       can [ :create, :new, :read, :update, :edit, :destroy ], Disk
-      can [ :create, :new, :read, :update, :edit, :destroy ], Sale
+      can [ :create, :new, :read, :destroy ], Sale
       can [ :create, :new, :read, :update, :edit, :destroy ], Genre
 
       can [ :show, :update, :edit ], User, [ :full_name, :email, :password_digest ], id: user.id
@@ -56,7 +56,7 @@ class Ability
     # pero no puede crear ni modificar usuarios con rol de administrador.
     if user.manager?
       can [ :create, :new, :read, :update, :edit, :destroy ], Disk
-      can [ :create, :new, :read, :update, :edit, :destroy ], Sale
+      can [ :create, :new, :read, :destroy ], Sale
       can [ :create, :new, :read, :update, :edit, :destroy ], Genre
 
       can :read, User

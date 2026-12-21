@@ -131,7 +131,6 @@
   <p class="container">
     <%= link_to "<< Volver", backstore_sales_path, style: "color: #1343a0; font-family: monospace; font-size: 18px;" %>
     |
-    <%= link_to " Editar venta", edit_backstore_sale_path(@sale), style: "color: #1343a0; font-family: monospace; font-size: 18px;" %>
     <% if !@sale.cancelled? %>
     | <%= link_to "Descargar factura",
            download_backstore_invoice_path(@sale, format: :pdf),

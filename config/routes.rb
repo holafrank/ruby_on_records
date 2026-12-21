@@ -5,7 +5,7 @@ Rails.application.routes.draw do
 
   # Aquí van todas las rutas que requieren de autenticación para ser accedidas.
   namespace :backstore do
-    resources :sales
+    resources :sales, only: %i[index show new create destroy]
     resources :disks
     resources :users
     resources :clients

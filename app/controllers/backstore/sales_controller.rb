@@ -1,11 +1,11 @@
 class Backstore::SalesController < ApplicationController
-  before_action :set_sale, only: %i[ show edit update destroy ]
+  before_action :set_sale, only: %i[ show destroy ]
 
   load_and_authorize_resource
 
   # GET /sales or /sales.json
   def index
-    @sales = Sale.all.page(params[:page])
+    @sales = Sale.all.page(params[:page]).order(created_at: :desc)
   end
 
   # GET /sales/1 or /sales/1.json
@@ -45,47 +45,10 @@ class Backstore::SalesController < ApplicationController
 
   # PATCH/PUT /sales/1 or /sales/1.json
   def update
-
     #
-    # NO SE EDITAN VENTAS. NO SE PIDE.
-    # EN VEZ DE EDITAR, SE CANCELA Y SE HACE UNA NUEVA.
+    # No se editan las ventas.
+    # En vez de editar, se cancela y se hace una nueva.
     #
-
-    ActiveRecord::Base.transaction do
-      # @sale.destroy_all_items
-      # if valid && @sale.update(sale_params)
-
-      @sale.revert_items_stock
-      if @sale.update(sale_params)
-        puts " = = = = = = = "
-        puts " = = = valid update !! = = = = "
-        puts " = = = = = = = "
-
-
-        puts " = = = = = = = "
-        puts "Items después de update: #{@sale.items.map(&:disk_id).join(', ')}"
-        puts " = = = = = = = "
-
-        @sale.decrease_items_stock
-
-        puts " = = = = = = = "
-        puts "Items después de unify: #{@sale.items.map(&:disk_id).join(', ')}"
-        puts " = = = = = = = "
-        flash[:notice] = "Venta editada exitosamente"
-        redirect_to backstore_sale_path(@sale)
-      else
-        puts " = = = = = = = "
-        puts " = = = ERROR !! = = = = "
-        puts " = = = #{@sale.errors.full_messages.join(', ')} !! = = = = "
-        puts " = = = = = = = "
-        @all_clients = Client.latest
-        @available_disks = Disk.available_ordered
-        flash[:error] = "No se pudo editar la venta:"
-        flash[:alert] = "#{@sale.errors.full_messages.join(', ')}"
-        redirect_to backstore_sale_path(@sale)
-        raise ActiveRecord::Rollback
-      end
-    end
   end
 
   # DELETE /sales/1 or /sales/1.json
