@@ -21,12 +21,6 @@ class Backstore::SalesController < ApplicationController
     @available_disks = Disk.available_ordered
   end
 
-  # GET /sales/1/edit
-  def edit
-    @all_clients = Client.latest
-    @available_disks = Disk.available_ordered
-  end
-
   # POST /sales or /sales.json
   def create
       @sale = Sale.new(sale_params)
@@ -41,14 +35,6 @@ class Backstore::SalesController < ApplicationController
         flash[:error] = "No se pudo concretar la venta"
         render :new, status: :unprocessable_entity
       end
-  end
-
-  # PATCH/PUT /sales/1 or /sales/1.json
-  def update
-    #
-    # No se editan las ventas.
-    # En vez de editar, se cancela y se hace una nueva.
-    #
   end
 
   # DELETE /sales/1 or /sales/1.json
