@@ -18,34 +18,46 @@
     <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
-        <%= form_with url: backstore_reports_path, method: :get do |form| %>
+        <%= form_with url: backstore_reports_metrics_path,
+          method: :get, scope: "recaudacion" do |form| %>
             <fieldset>
-               <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-                 <div>
-                   <%= form.radio_button :period, "Histórico" %>
-                   <%= form.label :all_time, "Histórico" %>
-                 </div>
+
+              <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
+              <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
+              <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+
+              <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
                 <div>
-                  <%= form.radio_button :period, "Hace 7 días" %>
-                  <%= form.label :last_week, "Hace 7 días" %>
+                  <%= form.radio_button :period, "all_time",
+                        checked: (params.dig(:recaudacion, :period).presence || "all_time") == "all_time" %>
+                   <%= form.label :period, "Histórico", value: "all_time" %>
                 </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 30 días" %>
-                  <%= form.label :last_month, "Hace 30 días" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 3 meses" %>
-                  <%= form.label :last_three_months, "Hace 3 meses" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 6 meses" %>
-                  <%= form.label :last_six_months, "Hace 6 meses" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace un año" %>
-                  <%= form.label :last_year, "Hace un año" %>
-                </div>
+               <div>
+                 <%= form.radio_button :period, "last_week",
+                       checked: params.dig(:recaudacion, :period) == "last_week" %>
+                   <%= form.label :period, "Hace 7 días", value: "last_week" %>
                </div>
+               <div>
+                   <%= form.radio_button :period, "last_month",
+                         checked: params.dig(:recaudacion, :period) == "last_month" %>
+                   <%= form.label :period, "Hace 30 días", value: "last_month" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_three_months",
+                         checked: params.dig(:recaudacion, :period) == "last_three_months" %>
+                   <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_six_months",
+                         checked: params.dig(:recaudacion, :period) == "last_six_months" %>
+                   <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_year",
+                         checked: params.dig(:recaudacion, :period) == "last_year" %>
+                   <%= form.label :period, "Hace un año", value: "last_year" %>
+               </div>
+              </div>
             </fieldset>
                 <div style="display: inline-block;">
                     <%= form.submit "Seleccionar período",
@@ -60,12 +72,13 @@
                         " %>
                 </div>
         <% end %>
-                <br>
-                  <%= line_chart @data_recaudacion_por_periodo %>
-                <br>
-                <p>
-                  <span style="color: #b92621;">• </span> Total recaudado en el período seleccionado: <%= number_to_currency(@total_recaudacion_por_periodo, locale: :es) %>
-                </p>
+
+        <br>
+            <%= line_chart @data_recaudacion_por_periodo %>
+        <br>
+        <p>
+          <span style="color: #b92621;">• </span> Total recaudado en el período seleccionado: <%= number_to_currency(@total_recaudacion_por_periodo, locale: :es) %>
+        </p>
     </article>
   </div>
 
@@ -75,33 +88,45 @@
     <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
-        <%= form_with url: backstore_reports_path, method: :get do |form| %>
+        <%= form_with url: backstore_reports_metrics_path,
+          method: :get, scope: "ventas" do |form| %>
             <fieldset>
+
+              <%= hidden_field_tag "recaudacion[period]",      params.dig(:recaudacion, :period) %>
+              <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
+              <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+
               <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
                 <div>
-                    <%= form.radio_button :period, "Histórico" %>
-                    <%= form.label :all_time, "Histórico" %>
+                  <%= form.radio_button :period, "all_time",
+                        checked: (params.dig(:ventas, :period).presence || "all_time") == "all_time" %>
+                   <%= form.label :period, "Histórico", value: "all_time" %>
                 </div>
-                <div>
-                    <%= form.radio_button :period, "Hace 7 días" %>
-                    <%= form.label :last_week, "Hace 7 días" %>
-                </div>
-                <div>
-                    <%= form.radio_button :period, "Hace 30 días" %>
-                    <%= form.label :last_month, "Hace 30 días" %>
-                </div>
-                <div>
-                    <%= form.radio_button :period, "Hace 3 meses" %>
-                    <%= form.label :last_three_months, "Hace 3 meses" %>
-                </div>
-                <div>
-                    <%= form.radio_button :period, "Hace 6 meses" %>
-                    <%= form.label :last_six_months, "Hace 6 meses" %>
-                </div>
-                <div>
-                    <%= form.radio_button :period, "Hace un año" %>
-                    <%= form.label :last_year, "Hace un año" %>
-                </div>
+               <div>
+                 <%= form.radio_button :period, "last_week",
+                       checked: params.dig(:ventas, :period) == "last_week" %>
+                   <%= form.label :period, "Hace 7 días", value: "last_week" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_month",
+                         checked: params.dig(:ventas, :period) == "last_month"  %>
+                   <%= form.label :period, "Hace 30 días", value: "last_month" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_three_months",
+                         checked: params.dig(:ventas, :period) == "last_three_months"  %>
+                   <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_six_months",
+                         checked: params.dig(:ventas, :period) == "last_six_months"  %>
+                   <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
+               </div>
+               <div>
+                   <%= form.radio_button :period, "last_year",
+                         checked: params.dig(:ventas, :period) == "last_year"  %>
+                   <%= form.label :period, "Hace un año", value: "last_year" %>
+               </div>
               </div>
             </fieldset>
             <div style="display: inline-block;">
@@ -117,68 +142,83 @@
                       " %>
             </div>
         <% end %>
+
         <br>
-          <%= line_chart @data_cantidad_de_ventas_por_periodo %>
+            <%= line_chart @data_cantidad_de_ventas_por_periodo %>
         <br>
         <p>
           <span style="color: #b92621;">• </span> Total de ventas realizadas en el período seleccionado: <%= @total_cantidad_de_ventas_por_periodo %>
         </p>
     </article>
 
-    <br>
-    <h3>Cantidad de productos vendidos</h3>
-    <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
+    <div id="cantidad-de-productos-vendidos">
+        <br>
+        <h3>Cantidad de productos vendidos</h3>
+        <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
-    <article style="background-color: #f9efdb; padding: 1.25rem; ">
-        <%= form_with url: backstore_reports_path, method: :get do |form| %>
-            <fieldset>
-               <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-                 <div>
-                   <%= form.radio_button :period, "Histórico" %>
-                   <%= form.label :all_time, "Histórico" %>
-                 </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 7 días" %>
-                  <%= form.label :last_week, "Hace 7 días" %>
+        <article style="background-color: #f9efdb; padding: 1.25rem; ">
+            <%= form_with url: backstore_reports_metrics_path,
+              method: :get, scope: "productos" do |form| %>
+                <fieldset>
+
+                <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
+                <%= hidden_field_tag "recaudacion[period]",   params.dig(:recaudacion, :period) %>
+                <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div>
+                    <%= form.radio_button :period, "all_time",
+                            checked: (params.dig(:productos, :period).presence || "all_time") == "all_time" %>
+                        <%= form.label :period, "Histórico", value: "all_time" %>
+                    </div>
+                    <div>
+                    <%= form.radio_button :period, "last_week",
+                            checked: params.dig(:productos, :period) == "last_week" %>
+                        <%= form.label :period, "Hace 7 días", value: "last_week" %>
+                    </div>
+                    <div>
+                        <%= form.radio_button :period, "last_month",
+                            checked: params.dig(:productos, :period) == "last_month"  %>
+                        <%= form.label :period, "Hace 30 días", value: "last_month" %>
+                    </div>
+                    <div>
+                        <%= form.radio_button :period, "last_three_months",
+                            checked: params.dig(:productos, :period) == "last_three_months"   %>
+                        <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
+                    </div>
+                    <div>
+                        <%= form.radio_button :period, "last_six_months",
+                            checked: params.dig(:productos, :period) == "last_six_months"   %>
+                        <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
+                    </div>
+                    <div>
+                        <%= form.radio_button :period, "last_year",
+                            checked: params.dig(:productos, :period) == "last_year"   %>
+                        <%= form.label :period, "Hace un año", value: "last_year" %>
+                    </div>
                 </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 30 días" %>
-                  <%= form.label :last_month, "Hace 30 días" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 3 meses" %>
-                  <%= form.label :last_three_months, "Hace 3 meses" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace 6 meses" %>
-                  <%= form.label :last_six_months, "Hace 6 meses" %>
-                </div>
-                <div>
-                  <%= form.radio_button :period, "Hace un año" %>
-                  <%= form.label :last_year, "Hace un año" %>
-                </div>
-               </div>
-            </fieldset>
-              <div style="display: inline-block;">
-                <%= form.submit "Seleccionar período",
+                </fieldset>
+                <div style="display: inline-block;">
+                    <%= form.submit "Seleccionar período",
                         style: "
-                          background-color: #1343a0;
-                          color: white;
-                          font-family: monospace;
-                          font-size: 18px;
-                          min-width: auto;
-                          width: auto;
-                          display: inline-block;
+                            background-color: #1343a0;
+                            color: white;
+                            font-family: monospace;
+                            font-size: 18px;
+                            min-width: auto;
+                            width: auto;
+                            display: inline-block;
                         " %>
-              </div>
-        <% end %>
-        <br>
-            <%= line_chart @data_promedio_de_importe_por_venta %>
-        <br>
-        <p>
-          <span style="color: #b92621;">• </span> Total de productos vendidos en el período: <%= @total_cantidad_de_productos_vendidos %>
-        </p>
-    </article>
+                </div>
+            <% end %>
+
+            <br>
+                <%= line_chart @data_cantidad_de_productos_vendidos %>
+            <br>
+            <p>
+            <span style="color: #b92621;">• </span> Total de productos vendidos en el período: <%= @total_cantidad_de_productos_vendidos %>
+            </p>
+        </article>
   </div>
 
   <br>
@@ -189,34 +229,46 @@
         <p>Evolución mensual del promedio de los importes totales de las ventas</p>
 
         <article style="background-color: #f9efdb; padding: 1.25rem; ">
-            <%= form_with url: backstore_reports_path, method: :get do |form| %>
-                <fieldset>
-                   <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-                     <div>
-                       <%= form.radio_button :period, "Histórico" %>
-                       <%= form.label :all_time, "Histórico" %>
+            <%= form_with url: backstore_reports_metrics_path,
+            method: :get, scope: "promedio" do  |form| %>
+                  <fieldset>
+
+                    <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
+                    <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
+                    <%= hidden_field_tag "recaudacion[period]",    params.dig(:recaudacion, :period) %>
+
+                     <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                       <div>
+                         <%= form.radio_button :period, "all_time",
+                               checked: (params.dig(:promedio, :period).presence || "all_time") == "all_time" %>
+                          <%= form.label :period, "Histórico", value: "all_time" %>
+                       </div>
+                      <div>
+                        <%= form.radio_button :period, "last_week",
+                              checked: params.dig(:promedio, :period) == "last_week" %>
+                          <%= form.label :period, "Hace 7 días", value: "last_week" %>
+                      </div>
+                      <div>
+                          <%= form.radio_button :period, "last_month",
+                                checked: params.dig(:promedio, :period) == "last_month"  %>
+                          <%= form.label :period, "Hace 30 días", value: "last_month" %>
+                      </div>
+                      <div>
+                          <%= form.radio_button :period, "last_three_months",
+                                checked: params.dig(:promedio, :period) == "last_three_months"  %>
+                          <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
+                      </div>
+                      <div>
+                          <%= form.radio_button :period, "last_six_months",
+                                checked: params.dig(:promedio, :period) == "last_six_months"  %>
+                          <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
+                      </div>
+                      <div>
+                          <%= form.radio_button :period, "last_year",
+                                checked: params.dig(:promedio, :period) == "last_year"  %>
+                          <%= form.label :period, "Hace un año", value: "last_year" %>
+                      </div>
                      </div>
-                    <div>
-                      <%= form.radio_button :period, "Hace 7 días" %>
-                      <%= form.label :last_week, "Hace 7 días" %>
-                    </div>
-                    <div>
-                      <%= form.radio_button :period, "Hace 30 días" %>
-                      <%= form.label :last_month, "Hace 30 días" %>
-                    </div>
-                    <div>
-                      <%= form.radio_button :period, "Hace 3 meses" %>
-                      <%= form.label :last_three_months, "Hace 3 meses" %>
-                    </div>
-                    <div>
-                      <%= form.radio_button :period, "Hace 6 meses" %>
-                      <%= form.label :last_six_months, "Hace 6 meses" %>
-                    </div>
-                    <div>
-                      <%= form.radio_button :period, "Hace un año" %>
-                      <%= form.label :last_year, "Hace un año" %>
-                    </div>
-                   </div>
                 </fieldset>
                   <div style="display: inline-block;">
                     <%= form.submit "Seleccionar período",
@@ -232,9 +284,11 @@
                   </div>
              <% end %>
              <br>
-             <%= bar_chart @data_cantidad_de_productos_vendidos %>
+             <%= bar_chart @data_promedio_de_importe_por_venta %>
         </article>
 
     </div>
+
+  </div>
 
 </div>

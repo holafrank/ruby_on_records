@@ -48,7 +48,7 @@ class Backstore::ReportsController < ApplicationController
 
   def metrics
     # •  Total recaudado en un período
-    case params[:period]
+    case params.dig(:recaudacion, :period)
     when "last_week"
       @data_recaudacion_por_periodo = @sales.last_week_income
     when "last_month"
@@ -78,7 +78,7 @@ class Backstore::ReportsController < ApplicationController
 
      # •  Cantidad de productos vendidos
      @data_cantidad_de_productos_vendidos = { "2026-01-01" => 15, "2026-02-01" => 18, "2026-03-01" => 112, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
-    # period_products_sold
+     # period_products_sold
     @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
   end
 
