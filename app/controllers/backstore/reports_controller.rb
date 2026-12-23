@@ -105,10 +105,38 @@ class Backstore::ReportsController < ApplicationController
 
     @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
 
+
     # •  Promedio de importe por venta
-    @data_promedio_de_importe_por_venta = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
-    # Luego de calcular los anteriores poner en variables para hacer:
-    # period_income / period_sales_count
+    case params.dig(:promedio, :period)
+    when "last_week"
+      cantidad = @sales.last_week_sales_count
+      recaudacion = @sales.last_week_income
+    when "last_month"
+      cantidad = @sales.last_month_sales_count
+      recaudacion = @sales.last_month_income
+    when "last_three_months"
+      cantidad = @sales.last_three_months_sales_count
+      recaudacion = @sales.last_three_months_income
+    when "last_six_months"
+      cantidad = @sales.last_six_months_sales_count
+      recaudacion = @sales.last_six_months_income
+    when "last_year"
+      cantidad = @sales.last_year_sales_count
+      recaudacion = @sales.last_year_income
+    else
+      # default = "all_time"
+      cantidad = @sales.all_time_sales_count
+      recaudacion = @sales.all_time_income
+    end
+
+    @data_promedio_de_importe_por_venta =
+      recaudacion.merge(cantidad) do |k, recaudacion, cantidad|
+        if !cantidad.zero? then
+          recaudacion.fdiv(cantidad)
+        else
+          0
+        end
+    end
   end
 
   def analysis
@@ -125,3 +153,9 @@ class Backstore::ReportsController < ApplicationController
     authorize! :read, Sale
   end
 end
+
+# Parametros de periodo
+# params.dig(:recaudacion, :period)
+# params.dig(:ventas, :period)
+# params.dig(:productos, :period)
+# params.dig(:promedio, :period)
