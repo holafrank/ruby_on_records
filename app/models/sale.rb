@@ -81,7 +81,7 @@ class Sale < ApplicationRecord
   # data: @data_cantidad_de_ventas_por_periodo
   scope :last_week_sales_count, -> { last_week_sales.count }
   scope :last_month_sales_count, -> { last_month_sales.count }
-  scope :last_three_months_income, -> { last_three_months_sales.count }
+  scope :last_three_months_count, -> { last_three_months_sales.count }
   scope :last_six_months_sales_count, -> { last_six_months_sales.count }
   scope :last_year_sales_count, -> { last_year_sales.count }
   scope :all_time_sales_count, -> { all_time_sales.count }
@@ -89,7 +89,7 @@ class Sale < ApplicationRecord
   # data: @data_cantidad_de_productos_vendidos
   scope :last_week_products_sold, -> { last_week_sales.items.sum(:amount) }
   scope :last_month_products_sold, -> { last_month_sales.items.sum(:amount) }
-  scope :last_three_months_income, -> { last_three_months_sales.items.sum(:amount) }
+  scope :last_three_months_products_sold, -> { last_three_months_sales.items.sum(:amount) }
   scope :last_six_months_products_sold, -> { last_six_months_sales.items.sum(:amount) }
   scope :last_year_products_sold, -> { last_year_sales.items.sum(:amount) }
   scope :all_time_products_sold, -> { all_time_sales.items.sum(:amount) }
