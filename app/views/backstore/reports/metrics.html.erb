@@ -18,66 +18,54 @@
     <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
-                <%= form_with url: backstore_reports_path, method: :get do |form| %>
-
-                    <fieldset>
-
-                       <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-
-                         <div>
-                           <%= form.radio_button :period, "Histórico" %>
-                           <%= form.label :all_time, "Histórico" %>
-                         </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 7 días" %>
-                          <%= form.label :last_week, "Hace 7 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 30 días" %>
-                          <%= form.label :last_month, "Hace 30 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 3 meses" %>
-                          <%= form.label :last_three_months, "Hace 3 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 6 meses" %>
-                          <%= form.label :last_six_months, "Hace 6 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace un año" %>
-                          <%= form.label :last_year, "Hace un año" %>
-                        </div>
-
-                       </div>
-                    </fieldset>
-                      <div style="display: inline-block;">
-                        <%= form.submit "Seleccionar período",
-                                style: "
-                                  background-color: #1343a0;
-                                  color: white;
-                                  font-family: monospace;
-                                  font-size: 18px;
-                                  min-width: auto;
-                                  width: auto;
-                                  display: inline-block;
-                                " %>
-                      </div>
-
-
-              <% end %>
- <br>
-    <%= line_chart @data_recaudacion_por_periodo %>
-
-    <br>
-        <p><span style="color: #b92621;">• </span> Total recaudado en el período seleccionado: <%= number_to_currency(@total_recaudacion_por_periodo, locale: :es) %></p>
-
-
+        <%= form_with url: backstore_reports_path, method: :get do |form| %>
+            <fieldset>
+               <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                 <div>
+                   <%= form.radio_button :period, "Histórico" %>
+                   <%= form.label :all_time, "Histórico" %>
+                 </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 7 días" %>
+                  <%= form.label :last_week, "Hace 7 días" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 30 días" %>
+                  <%= form.label :last_month, "Hace 30 días" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 3 meses" %>
+                  <%= form.label :last_three_months, "Hace 3 meses" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 6 meses" %>
+                  <%= form.label :last_six_months, "Hace 6 meses" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace un año" %>
+                  <%= form.label :last_year, "Hace un año" %>
+                </div>
+               </div>
+            </fieldset>
+                <div style="display: inline-block;">
+                    <%= form.submit "Seleccionar período",
+                        style: "
+                          background-color: #1343a0;
+                          color: white;
+                          font-family: monospace;
+                          font-size: 18px;
+                          min-width: auto;
+                          width: auto;
+                          display: inline-block;
+                        " %>
+                </div>
+        <% end %>
+                <br>
+                  <%= line_chart @data_recaudacion_por_periodo %>
+                <br>
+                <p>
+                  <span style="color: #b92621;">• </span> Total recaudado en el período seleccionado: <%= number_to_currency(@total_recaudacion_por_periodo, locale: :es) %>
+                </p>
     </article>
   </div>
 
@@ -87,65 +75,54 @@
     <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
-                <%= form_with url: backstore_reports_path, method: :get do |form| %>
-
-                    <fieldset>
-
-                       <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-
-                         <div>
-                           <%= form.radio_button :period, "Histórico" %>
-                           <%= form.label :all_time, "Histórico" %>
-                         </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 7 días" %>
-                          <%= form.label :last_week, "Hace 7 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 30 días" %>
-                          <%= form.label :last_month, "Hace 30 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 3 meses" %>
-                          <%= form.label :last_three_months, "Hace 3 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 6 meses" %>
-                          <%= form.label :last_six_months, "Hace 6 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace un año" %>
-                          <%= form.label :last_year, "Hace un año" %>
-                        </div>
-
-                       </div>
-                    </fieldset>
-                      <div style="display: inline-block;">
-                        <%= form.submit "Seleccionar período",
-                                style: "
-                                  background-color: #1343a0;
-                                  color: white;
-                                  font-family: monospace;
-                                  font-size: 18px;
-                                  min-width: auto;
-                                  width: auto;
-                                  display: inline-block;
-                                " %>
-                      </div>
-
-
-              <% end %>
- <br>
-
-    <%= line_chart @data_cantidad_de_ventas_por_periodo %>
-    <br>
-        <p><span style="color: #b92621;">• </span> Total de ventas realizadas en el período seleccionado: <%= @total_cantidad_de_ventas_por_periodo %></p>
-
+        <%= form_with url: backstore_reports_path, method: :get do |form| %>
+            <fieldset>
+              <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div>
+                    <%= form.radio_button :period, "Histórico" %>
+                    <%= form.label :all_time, "Histórico" %>
+                </div>
+                <div>
+                    <%= form.radio_button :period, "Hace 7 días" %>
+                    <%= form.label :last_week, "Hace 7 días" %>
+                </div>
+                <div>
+                    <%= form.radio_button :period, "Hace 30 días" %>
+                    <%= form.label :last_month, "Hace 30 días" %>
+                </div>
+                <div>
+                    <%= form.radio_button :period, "Hace 3 meses" %>
+                    <%= form.label :last_three_months, "Hace 3 meses" %>
+                </div>
+                <div>
+                    <%= form.radio_button :period, "Hace 6 meses" %>
+                    <%= form.label :last_six_months, "Hace 6 meses" %>
+                </div>
+                <div>
+                    <%= form.radio_button :period, "Hace un año" %>
+                    <%= form.label :last_year, "Hace un año" %>
+                </div>
+              </div>
+            </fieldset>
+            <div style="display: inline-block;">
+                <%= form.submit "Seleccionar período",
+                      style: "
+                        background-color: #1343a0;
+                        color: white;
+                        font-family: monospace;
+                        font-size: 18px;
+                        min-width: auto;
+                        width: auto;
+                        display: inline-block;
+                      " %>
+            </div>
+        <% end %>
+        <br>
+          <%= line_chart @data_cantidad_de_ventas_por_periodo %>
+        <br>
+        <p>
+          <span style="color: #b92621;">• </span> Total de ventas realizadas en el período seleccionado: <%= @total_cantidad_de_ventas_por_periodo %>
+        </p>
     </article>
 
     <br>
@@ -153,67 +130,55 @@
     <p><span style="color: #b92621;">• </span> Evolución de ventas en el tiempo</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
-                <%= form_with url: backstore_reports_path, method: :get do |form| %>
-
-                    <fieldset>
-
-                       <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-
-                         <div>
-                           <%= form.radio_button :period, "Histórico" %>
-                           <%= form.label :all_time, "Histórico" %>
-                         </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 7 días" %>
-                          <%= form.label :last_week, "Hace 7 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 30 días" %>
-                          <%= form.label :last_month, "Hace 30 días" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 3 meses" %>
-                          <%= form.label :last_three_months, "Hace 3 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace 6 meses" %>
-                          <%= form.label :last_six_months, "Hace 6 meses" %>
-                        </div>
-
-                        <div>
-                          <%= form.radio_button :period, "Hace un año" %>
-                          <%= form.label :last_year, "Hace un año" %>
-                        </div>
-
-                       </div>
-                    </fieldset>
-                      <div style="display: inline-block;">
-                        <%= form.submit "Seleccionar período",
-                                style: "
-                                  background-color: #1343a0;
-                                  color: white;
-                                  font-family: monospace;
-                                  font-size: 18px;
-                                  min-width: auto;
-                                  width: auto;
-                                  display: inline-block;
-                                " %>
-                      </div>
-
-
-              <% end %>
- <br>
-
-    <%= line_chart @data_promedio_de_importe_por_venta %>
-    <br>
-        <p><span style="color: #b92621;">• </span> Total de productos vendidos en el período: <%= @total_cantidad_de_productos_vendidos %></p>
-
-
-  </article>
+        <%= form_with url: backstore_reports_path, method: :get do |form| %>
+            <fieldset>
+               <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+                 <div>
+                   <%= form.radio_button :period, "Histórico" %>
+                   <%= form.label :all_time, "Histórico" %>
+                 </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 7 días" %>
+                  <%= form.label :last_week, "Hace 7 días" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 30 días" %>
+                  <%= form.label :last_month, "Hace 30 días" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 3 meses" %>
+                  <%= form.label :last_three_months, "Hace 3 meses" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace 6 meses" %>
+                  <%= form.label :last_six_months, "Hace 6 meses" %>
+                </div>
+                <div>
+                  <%= form.radio_button :period, "Hace un año" %>
+                  <%= form.label :last_year, "Hace un año" %>
+                </div>
+               </div>
+            </fieldset>
+              <div style="display: inline-block;">
+                <%= form.submit "Seleccionar período",
+                        style: "
+                          background-color: #1343a0;
+                          color: white;
+                          font-family: monospace;
+                          font-size: 18px;
+                          min-width: auto;
+                          width: auto;
+                          display: inline-block;
+                        " %>
+              </div>
+        <% end %>
+        <br>
+            <%= line_chart @data_promedio_de_importe_por_venta %>
+        <br>
+        <p>
+          <span style="color: #b92621;">• </span> Total de productos vendidos en el período: <%= @total_cantidad_de_productos_vendidos %>
+        </p>
+    </article>
   </div>
 
   <br>
