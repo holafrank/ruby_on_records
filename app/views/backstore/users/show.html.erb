@@ -1,6 +1,4 @@
 
-<br>
-
 
 <div id="user-details" class="container">
   <article style="background-color: #f9efdb;">
@@ -26,10 +24,13 @@
     </div>
   </article>
 </div>
-
+<br>
 
 <h4 class="container">Ventas realizadas</h4>
     <div id="sales-table" class="container">
+          <div style="font-family: monospace; color: #1343a0;" role="group">
+              <%= paginate @user_sales %>
+          </div>
       <table class="table-custom">
         <thead style="background-color: #b92621">
           <tr>
@@ -89,7 +90,10 @@
 <br>
 <div>
   <p class="container">
-    <%= link_to "<< Volver", backstore_users_path, style: "color: #1343a0; font-family: monospace; font-size: 18px;" %>
+    <% if can? :index, @user %>
+      <%= link_to "<< Volver", backstore_users_path, style: "color: #1343a0; font-family: monospace; font-size: 18px;" %>
+    <% end %>
+
     <% if can? :edit, @user %>
       | <%= link_to "Editar usuario", edit_backstore_user_path(@user), style: "color: #1343a0; font-family: monospace; font-size: 18px;" %>
     <% end %>

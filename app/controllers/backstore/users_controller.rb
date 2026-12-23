@@ -10,7 +10,7 @@ class Backstore::UsersController < ApplicationController
 
   # GET /users/1 or /users/1.json
   def show
-    @user_sales = @user.sales
+    @user_sales = @user.sales.all.page(params[:page]).order(created_at: :desc)
   end
 
   # GET /users/new
