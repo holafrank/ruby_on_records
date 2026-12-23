@@ -48,66 +48,92 @@ class Backstore::ReportsController < ApplicationController
 
   def metrics
     # •  Total recaudado en un período
-    case params.dig(:recaudacion, :period)
-    when "last_week"
-      @data_recaudacion_por_periodo = @sales.last_week_income
-    when "last_month"
-      @data_recaudacion_por_periodo = @sales.last_month_income
-    when "last_three_months"
-      @data_recaudacion_por_periodo = @sales.last_three_months_income
-    when "last_six_months"
-      @data_recaudacion_por_periodo = @sales.last_six_months_income
-    when "last_year"
-      @data_recaudacion_por_periodo = @sales.last_year_income
-    else
-      # default = "all_time"
-      @data_recaudacion_por_periodo = @sales.all_time_income
-    end
-
+    @data_recaudacion_por_periodo = total_recaudado(params.dig(:recaudacion, :period), @sales)
     @total_recaudacion_por_periodo = @data_recaudacion_por_periodo.values.sum
 
-     # •  Cantidad de ventas realizadas
-     case params.dig(:ventas, :period)
-     when "last_week"
-       @data_cantidad_de_ventas_por_periodo = @sales.last_week_sales_count
-     when "last_month"
-       @data_cantidad_de_ventas_por_periodo = @sales.last_month_sales_count
-     when "last_three_months"
-       @data_cantidad_de_ventas_por_periodo = @sales.last_three_months_sales_count
-     when "last_six_months"
-       @data_cantidad_de_ventas_por_periodo = @sales.last_six_months_sales_count
-     when "last_year"
-       @data_cantidad_de_ventas_por_periodo = @sales.last_year_sales_count
-     else
-       # default = "all_time"
-       @data_cantidad_de_ventas_por_periodo = @sales.all_time_sales_count
-     end
+    # •  Cantidad de ventas realizadas
+    @data_cantidad_de_ventas_por_periodo = cantidad_ventas(params.dig(:ventas, :period), @sales)
+    @total_cantidad_de_ventas_por_periodo = @data_cantidad_de_ventas_por_periodo.values.sum
 
-     # period_sales_count
-     @total_cantidad_de_ventas_por_periodo = @data_cantidad_de_ventas_por_periodo.values.sum
-
-     # •  Cantidad de productos vendidos
-     case params.dig(:productos, :period)
-     when "last_week"
-       @data_cantidad_de_productos_vendidos = @sales.last_week_products_sold
-     when "last_month"
-       @data_cantidad_de_productos_vendidos = @sales.last_month_products_sold
-     when "last_three_months"
-       @data_cantidad_de_productos_vendidos = @sales.last_three_months_products_sold
-     when "last_six_months"
-       @data_cantidad_de_productos_vendidos = @sales.last_six_months_products_sold
-     when "last_year"
-       @data_cantidad_de_productos_vendidos = @sales.last_year_products_sold
-     else
-       # default = "all_time"
-       @data_cantidad_de_productos_vendidos = @sales.all_time_products_sold
-     end
-
+    # •  Cantidad de productos vendidos
+    @data_cantidad_de_productos_vendidos = cantidad_productos(params.dig(:productos, :period), @sales)
     @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
 
-
     # •  Promedio de importe por venta
-    case params.dig(:promedio, :period)
+    @data_promedio_de_importe_por_venta = promedio_importe(params.dig(:promedio, :period), @sales)
+  end
+
+  def analysis
+    @data = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+  end
+
+  private
+
+  def set_sales
+    @sales = Sale.valid_sales
+  end
+
+  def authorize_user
+    authorize! :read, Sale
+  end
+
+  def total_recaudado(params, sales)
+    case params
+    when "last_week"
+      sales.last_week_income
+    when "last_month"
+      sales.last_month_income
+    when "last_three_months"
+      sales.last_three_months_income
+    when "last_six_months"
+      sales.last_six_months_income
+    when "last_year"
+      sales.last_year_income
+    else
+      # default = "all_time"
+      sales.all_time_income
+    end
+  end
+end
+
+def cantidad_ventas(params, sales)
+  case params
+  when "last_week"
+    sales.last_week_sales_count
+  when "last_month"
+    sales.last_month_sales_count
+  when "last_three_months"
+    sales.last_three_months_sales_count
+  when "last_six_months"
+    sales.last_six_months_sales_count
+  when "last_year"
+    sales.last_year_sales_count
+  else
+    # default = "all_time"
+    sales.all_time_sales_count
+  end
+  end
+
+  def cantidad_productos(params, sales)
+    case params
+    when "last_week"
+      sales.last_week_products_sold
+    when "last_month"
+      sales.last_month_products_sold
+    when "last_three_months"
+      sales.last_three_months_products_sold
+    when "last_six_months"
+      sales.last_six_months_products_sold
+    when "last_year"
+      sales.last_year_products_sold
+    else
+      # default = "all_time"
+      sales.all_time_products_sold
+    end
+  end
+
+  def promedio_importe(params, sales)
+    case params
     when "last_week"
       cantidad = @sales.last_week_sales_count
       recaudacion = @sales.last_week_income
@@ -129,30 +155,20 @@ class Backstore::ReportsController < ApplicationController
       recaudacion = @sales.all_time_income
     end
 
-    @data_promedio_de_importe_por_venta =
-      recaudacion.merge(cantidad) do |k, recaudacion, cantidad|
-        if !cantidad.zero? then
-          recaudacion.fdiv(cantidad)
-        else
-          0
-        end
-    end
+    merge_sales(recaudacion, cantidad)
   end
 
-  def analysis
-    @data = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+  def merge_sales(recaudacion, cantidad)
+    recaudacion.merge(cantidad) do |k, recaudacion, cantidad|
+      if !cantidad.zero? then
+        recaudacion.fdiv(cantidad)
+      else
+        0
+      end
+  end
   end
 
-  private
 
-  def set_sales
-    @sales = Sale.valid_sales
-  end
-
-  def authorize_user
-    authorize! :read, Sale
-  end
-end
 
 # Parametros de periodo
 # params.dig(:recaudacion, :period)
