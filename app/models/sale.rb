@@ -81,19 +81,31 @@ class Sale < ApplicationRecord
   # data: @data_cantidad_de_ventas_por_periodo
   scope :last_week_sales_count, -> { last_week_sales.count }
   scope :last_month_sales_count, -> { last_month_sales.count }
-  scope :last_three_months_count, -> { last_three_months_sales.count }
+  scope :last_three_months_sales_count, -> { last_three_months_sales.count }
   scope :last_six_months_sales_count, -> { last_six_months_sales.count }
   scope :last_year_sales_count, -> { last_year_sales.count }
   scope :all_time_sales_count, -> { all_time_sales.count }
 
   # data: @data_cantidad_de_productos_vendidos
-  scope :last_week_products_sold, -> { last_week_sales.items.sum(:amount) }
-  scope :last_month_products_sold, -> { last_month_sales.items.sum(:amount) }
-  scope :last_three_months_products_sold, -> { last_three_months_sales.items.sum(:amount) }
-  scope :last_six_months_products_sold, -> { last_six_months_sales.items.sum(:amount) }
-  scope :last_year_products_sold, -> { last_year_sales.items.sum(:amount) }
-  scope :all_time_products_sold, -> { all_time_sales.items.sum(:amount) }
-
+  scope :valid_sales_with_items, -> { valid_sales.joins(:items) }
+  scope :last_week_products_sold, -> {
+    valid_sales_with_items.group_by_day("sales.created_at", range: 1.weeks.ago.midnight..Time.now).sum(:amount)
+  }
+  scope :last_month_products_sold, -> {
+    valid_sales_with_items.group_by_day("sales.created_at", range: 1.months.ago.midnight..Time.now).sum(:amount)
+  }
+  scope :last_three_months_products_sold, -> {
+    valid_sales_with_items.group_by_month("sales.created_at", range: 3.months.ago.midnight..Time.now).sum(:amount)
+  }
+  scope :last_six_months_products_sold, -> {
+    valid_sales_with_items.group_by_month("sales.created_at", range: 6.months.ago.midnight..Time.now).sum(:amount)
+  }
+  scope :last_year_products_sold, -> {
+    valid_sales_with_items.group_by_month("sales.created_at", range: 1.years.ago.midnight..Time.now).sum(:amount)
+  }
+  scope :all_time_products_sold, -> {
+    valid_sales_with_items.group_by_month("sales.created_at").sum(:amount)
+  }
   # === Métodos de instancia === #
 
   def sale_contents

@@ -67,19 +67,48 @@ class Backstore::ReportsController < ApplicationController
     @total_recaudacion_por_periodo = @data_recaudacion_por_periodo.values.sum
 
      # •  Cantidad de ventas realizadas
-     @data_cantidad_de_ventas_por_periodo = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+     case params.dig(:ventas, :period)
+     when "last_week"
+       @data_cantidad_de_ventas_por_periodo = @sales.last_week_sales_count
+     when "last_month"
+       @data_cantidad_de_ventas_por_periodo = @sales.last_month_sales_count
+     when "last_three_months"
+       @data_cantidad_de_ventas_por_periodo = @sales.last_three_months_sales_count
+     when "last_six_months"
+       @data_cantidad_de_ventas_por_periodo = @sales.last_six_months_sales_count
+     when "last_year"
+       @data_cantidad_de_ventas_por_periodo = @sales.last_year_sales_count
+     else
+       # default = "all_time"
+       @data_cantidad_de_ventas_por_periodo = @sales.all_time_sales_count
+     end
+
      # period_sales_count
      @total_cantidad_de_ventas_por_periodo = @data_cantidad_de_ventas_por_periodo.values.sum
 
-     # •  Promedio de importe por venta
-     @data_promedio_de_importe_por_venta = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
-     # Luego de calcular los anteriores poner en variables para hacer:
-     # period_income / period_sales_count
-
      # •  Cantidad de productos vendidos
-     @data_cantidad_de_productos_vendidos = { "2026-01-01" => 15, "2026-02-01" => 18, "2026-03-01" => 112, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
-     # period_products_sold
+     case params.dig(:productos, :period)
+     when "last_week"
+       @data_cantidad_de_productos_vendidos = @sales.last_week_products_sold
+     when "last_month"
+       @data_cantidad_de_productos_vendidos = @sales.last_month_products_sold
+     when "last_three_months"
+       @data_cantidad_de_productos_vendidos = @sales.last_three_months_products_sold
+     when "last_six_months"
+       @data_cantidad_de_productos_vendidos = @sales.last_six_months_products_sold
+     when "last_year"
+       @data_cantidad_de_productos_vendidos = @sales.last_year_products_sold
+     else
+       # default = "all_time"
+       @data_cantidad_de_productos_vendidos = @sales.all_time_products_sold
+     end
+
     @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
+
+    # •  Promedio de importe por venta
+    @data_promedio_de_importe_por_venta = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+    # Luego de calcular los anteriores poner en variables para hacer:
+    # period_income / period_sales_count
   end
 
   def analysis
