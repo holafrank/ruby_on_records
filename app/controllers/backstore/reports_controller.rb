@@ -64,10 +64,12 @@ class Backstore::ReportsController < ApplicationController
       @data_recaudacion_por_periodo = @sales.all_time_income
     end
 
+    @total_recaudacion_por_periodo = @data_recaudacion_por_periodo.values.sum
 
      # •  Cantidad de ventas realizadas
      @data_cantidad_de_ventas_por_periodo = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
      # period_sales_count
+     @total_cantidad_de_ventas_por_periodo = @data_cantidad_de_ventas_por_periodo.values.sum
 
      # •  Promedio de importe por venta
      @data_promedio_de_importe_por_venta = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
@@ -75,8 +77,9 @@ class Backstore::ReportsController < ApplicationController
      # period_income / period_sales_count
 
      # •  Cantidad de productos vendidos
-     @data_cantidad_de_productos_vendidos = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+     @data_cantidad_de_productos_vendidos = { "2026-01-01" => 15, "2026-02-01" => 18, "2026-03-01" => 112, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
     # period_products_sold
+    @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
   end
 
   def analysis
