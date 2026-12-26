@@ -56,17 +56,17 @@ class Sale < ApplicationRecord
   # === Scopes - Períodos === #
 
   # Ultima semana
-  scope :last_week_sales, -> { valid_sales.group_by_day(:created_at, range: 1.weeks.ago.midnight..Time.now) }
+  scope :last_week_sales, -> { group_by_day(:created_at, range: 1.weeks.ago.midnight..Time.now) }
   # Ultimo mes
-  scope :last_month_sales, -> { valid_sales.group_by_day(:created_at, range: 1.months.ago.midnight..Time.now) }
+  scope :last_month_sales, -> { group_by_day(:created_at, range: 1.months.ago.midnight..Time.now) }
   # Ultimo trimestre
-  scope :last_three_months_sales, -> { valid_sales.group_by_month(:created_at, range: 3.months.ago.midnight..Time.now) }
+  scope :last_three_months_sales, -> { group_by_month(:created_at, range: 3.months.ago.midnight..Time.now) }
   # Ultimos seis meses
-  scope :last_six_months_sales, -> { valid_sales.group_by_month(:created_at, range: 6.months.ago.midnight..Time.now) }
+  scope :last_six_months_sales, -> { group_by_month(:created_at, range: 6.months.ago.midnight..Time.now) }
   # Ultimo año
-  scope :last_year_sales, -> { valid_sales.group_by_month(:created_at, range: 1.years.ago.midnight..Time.now) }
+  scope :last_year_sales, -> { group_by_month(:created_at, range: 1.years.ago.midnight..Time.now) }
   # Historico
-  scope :all_time_sales, -> { valid_sales.group_by_month(:created_at) }
+  scope :all_time_sales, -> { group_by_month(:created_at) }
 
   # === Scopes - Métricas === #
 
@@ -106,6 +106,23 @@ class Sale < ApplicationRecord
   scope :all_time_products_sold, -> {
     valid_sales_with_items.group_by_month("sales.created_at").sum(:amount)
   }
+
+  # === Scopes - Filtros generales === #
+
+  scope :valid_sales_genre_filter, ->(genre_id) {
+    valid_sales.joins(items: { disk: :genres }).where(genres: { id: genre_id }) if genre_id.present?
+  }
+
+  scope :valid_sales_state_filter, ->(state) {
+    valid_sales.joins(items: :disk).merge(Disk.state_filter(state)) if state.present? && %w[Nuevo Usado].include?(state)
+  }
+
+  scope :valid_sales_format_filter, ->(format) {
+    valid_sales.joins(items: :disk).merge(Disk.format_filter(format)) if format.present? && %w[CD Vinilo].include?(format)
+  }
+
+  scope :valid_sales_seller_filter, ->(user_id) { where(user: user_id) if user_id.present? }
+
   # === Métodos de instancia === #
 
   def sale_contents

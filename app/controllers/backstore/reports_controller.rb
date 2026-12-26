@@ -6,10 +6,10 @@ class Backstore::ReportsController < ApplicationController
   # El módulo de reportes deberá incluir:
   #
   # Métricas obligatorias
-  # •  Total recaudado en un período
-  # •  Cantidad de ventas realizadas
-  # •  Promedio de importe por venta
-  # •  Cantidad de productos vendidos
+  # •  Total recaudado en un período [*]
+  # •  Cantidad de ventas realizadas [*]
+  # •  Promedio de importe por venta [*]
+  # •  Cantidad de productos vendidos [*]
   #
   # Análisis de ventas
   # • Ventas por tipo de producto (CD / Vinilo)
@@ -18,16 +18,17 @@ class Backstore::ReportsController < ApplicationController
   #
   # Visualizaciones (gráficos)
   # Se deberán incluir al menos:
-  # • Gráfico de líneas → evolución de ventas en el tiempo
+  # • Gráfico de líneas → evolución de ventas en el tiempo [*]
   # • Gráfico de barras → productos más vendidos
   # • Gráfico de torta o donut → distribución por tipo o género
   #
   # Filtros obligatorios
   # El usuario debe poder filtrar los reportes por:
-  # • Fecha desde / hasta
+  # • Fecha desde / hasta [*]
   # • Tipo de producto
   # • Género
   # • (Opcional recomendado) empleado que realizó la venta
+  #
   # Consideraciones importantes
   # • No deben incluirse ventas canceladas en los cálculos
   # • Los datos deben provenir exclusivamente del sistema desarrollado
@@ -47,6 +48,17 @@ class Backstore::ReportsController < ApplicationController
   end
 
   def metrics
+    @genres = Genre.all
+    @all_users = User.not_suspended
+
+    @vendedor = @all_users.find_by(id: params[:user_id]).full_name if params[:user_id].present?
+    @genero = @genres.find_by(id: params[:genre]).genre_name if params[:genre].present?
+
+    @sales = @sales.valid_sales_genre_filter(params[:genre])
+    @sales = @sales.valid_sales_state_filter(params[:state])
+    @sales = @sales.valid_sales_format_filter(params[:format])
+    @sales = @sales.valid_sales_seller_filter(params[:user_id])
+
     # •  Total recaudado en un período
     @data_recaudacion_por_periodo = total_recaudado(params.dig(:recaudacion, :period), @sales)
     @total_recaudacion_por_periodo = @data_recaudacion_por_periodo.values.sum
@@ -168,6 +180,35 @@ def cantidad_ventas(params, sales)
   end
   end
 
+def has_filters?
+  params[:genre].present? || params[:state].present? || params[:format].present? || params[:user_id].present?
+end
+
+def make_message_format
+  if params[:format].present?
+    if params[:format] == "Vinilo"
+      "En formato #{params[:format].downcase}"
+    else
+      "En formato #{params[:format]}"
+    end
+  end
+end
+
+def make_message_state
+  "#{params[:state] if params[:state].present?}"
+end
+
+def make_message_state_plural
+  make_message_state + "s"
+end
+
+def make_message_seller
+  "#{"Vendido por " + @vendedor if params[:user_id].present?}"
+end
+
+def make_message_genre
+  "#{"Del género " + @genero if params[:genre].present?}"
+end
 
 
 # Parametros de periodo

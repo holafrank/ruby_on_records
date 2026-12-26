@@ -22,6 +22,7 @@ class User < ApplicationRecord
 
   validates :password, length: { minimum: 8, message: ": La contraseña debe tener como mínimo 8 coaracteres" }, if: -> { password.present? || password_confirmation.present? }
 
+  scope :not_suspended, -> {where(suspended: false)}
   # === Métodos de instancia === #
 
   def get_role
