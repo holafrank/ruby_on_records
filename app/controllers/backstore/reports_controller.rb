@@ -12,8 +12,9 @@ class Backstore::ReportsController < ApplicationController
   # •  Cantidad de productos vendidos [*]
   #
   # Análisis de ventas
-  # • Ventas por tipo de producto (CD / Vinilo)
-  # • Ventas por género musical
+  #   Específico de los productos!!
+  # • Ventas por tipo de producto (CD / Vinilo) [*] [ ] (ya está en métricas... hacer algo parecido a lo que esta en métricas (cant. productos) pero con un grafico de torta que muestre porcentajes. Y además de la cantidad de productos para cada género, podría poner el total recaudado por género, analizando por item en vez de por venta.)
+  # • Ventas por género musical [*] [ ] (ya está en métricas...)
   # • Top 5 productos más vendidos
   #
   # Visualizaciones (gráficos)
@@ -25,9 +26,9 @@ class Backstore::ReportsController < ApplicationController
   # Filtros obligatorios
   # El usuario debe poder filtrar los reportes por:
   # • Fecha desde / hasta [*]
-  # • Tipo de producto
-  # • Género
-  # • (Opcional recomendado) empleado que realizó la venta
+  # • Tipo de producto [*]
+  # • Género [*]
+  # • (Opcional recomendado) empleado que realizó la venta [*]
   #
   # Consideraciones importantes
   # • No deben incluirse ventas canceladas en los cálculos
@@ -177,7 +178,7 @@ def cantidad_ventas(params, sales)
       else
         0
       end
-  end
+    end
   end
 
 def has_filters?

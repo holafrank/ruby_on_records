@@ -33,9 +33,9 @@
                       class: "form-select" %>
               </li>
               <li>
-                  <%= form.collection_select :genre, @genres, :id, :genre_name,
-                      include_blank: "Género",
-                      class: "form-select" %>
+                <%= form.collection_select :genre, @genres, :id, :genre_name,
+                    { include_blank: "Género", selected: params[:genre] },
+                    { class: "form-select" } %>
               </li>
               <li>
                   <%= form.label "Año de lanzamiento" %>
@@ -46,8 +46,7 @@
                         options_for_select(
                         decades, params[:year_from]),
                         class: "form-select",
-                        include_blank: "Desde..."
-                  %>
+                        include_blank: "Desde..." %>
                   <%= decades =  Time.new.year.step(1870, -10).map { |y|
                                  decade = y - (y % 10)
                                  [ decade, decade ] }
@@ -55,8 +54,7 @@
                         options_for_select(
                         decades, params[:year_to]),
                         class: "form-select",
-                        include_blank: "Hasta..."
-                  %>
+                        include_blank: "Hasta..." %>
               </li>
               <li>
                   <%= form.label "Rango de precios" %>

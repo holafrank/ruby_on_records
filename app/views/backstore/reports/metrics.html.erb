@@ -32,13 +32,13 @@
         </li>
         <li>
           <%= form.collection_select :genre, @genres, :id, :genre_name,
-                        include_blank: "Género",
-                        class: "form-select" %>
+              { include_blank: "Género", selected: params[:genre] },
+              { class: "form-select" } %>
         </li>
         <li>
           <%= form.collection_select :user_id, @all_users, :id, :full_name,
-                    { include_blank: "Seleccione un empleado..." },
-                    class: "form-select" %>
+              { include_blank: "Seleccione un empleado...", selected: params[:user_id] },
+              { class: "form-select" } %>
         </li>
 
       </ul>
