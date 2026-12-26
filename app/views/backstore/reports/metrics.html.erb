@@ -42,18 +42,40 @@
         </li>
 
       </ul>
+
       <div style="display: inline-block;">
         <%= form.submit "Filtrar",
-                  style: "
-                    background-color: #1343a0;
-                    color: white;
-                    font-family: monospace;
-                    font-size: 18px;
-                    min-width: auto;
-                    width: auto;
-                    display: inline-block;
-                  " %>
+                style: "
+                  background-color: #1343a0;
+                  color: white;
+                  font-family: monospace;
+                  font-size: 18px;
+                  min-width: auto;
+                  width: auto;
+                  display: inline-block;
+                " %>
       </div>
+
+      <div style="display: inline-block;"></div>
+      <div style="display: inline-block;"></div>
+      <div style="display: inline-block;"></div>
+      <div style="display: inline-block;"></div>
+      <div style="display: inline-block;"></div>
+
+      <div style="display: inline-block;">
+        <%= link_to "Sin filtros", backstore_reports_metrics_path,
+                class: "secondary",
+                style: "
+                  color: #b92621;
+                  font-family: monospace;
+                  font-size: 18px;
+                  text-align: center;
+                  padding: 0.5rem;
+                  text-decoration: underline;
+                " %>
+      </div>
+
+
     <% end %>
 
 
@@ -444,6 +466,7 @@
         <%= bar_chart @data_promedio_de_importe_por_venta %>
 
 
+        <br>
         <% if has_filters? %>
           <p>
             <span style="color:#1343a0">• </span> Contabiliza ventas que contengan al menos un producto:
