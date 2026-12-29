@@ -12,10 +12,18 @@
 
     <%= form_with url: backstore_reports_metrics_path, method: :get do |form| %>
 
-      <%= hidden_field_tag "recaudacion[period]",      params.dig(:recaudacion, :period) %>
+      <%= hidden_field_tag "recaudacion[period]", params.dig(:recaudacion, :period) %>
       <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
       <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
       <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+      <%= hidden_field_tag "ventas[from]",  params.dig(:ventas, :from) %>
+      <%= hidden_field_tag "ventas[to]",    params.dig(:ventas, :to) %>
+      <%= hidden_field_tag "productos[from]", params.dig(:productos, :from) %>
+      <%= hidden_field_tag "productos[to]",   params.dig(:productos, :to) %>
+      <%= hidden_field_tag "promedio[from]",  params.dig(:promedio, :from) %>
+      <%= hidden_field_tag "promedio[to]",    params.dig(:promedio, :to) %>
+      <%= hidden_field_tag "recaudacion[from]",  params.dig(:recaudacion, :from) %>
+      <%= hidden_field_tag "recaudacion[to]",    params.dig(:recaudacion, :to) %>
 
       <ul style="display: flex; align-items: left; gap: 0.2rem;">
         <li>
@@ -96,9 +104,16 @@
           method: :get, scope: "recaudacion" do |form| %>
         <fieldset>
 
+
           <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
           <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
           <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+          <%= hidden_field_tag "ventas[from]",  params.dig(:ventas, :from) %>
+          <%= hidden_field_tag "ventas[to]",    params.dig(:ventas, :to) %>
+          <%= hidden_field_tag "productos[from]", params.dig(:productos, :from) %>
+          <%= hidden_field_tag "productos[to]",   params.dig(:productos, :to) %>
+          <%= hidden_field_tag "promedio[from]",  params.dig(:promedio, :from) %>
+          <%= hidden_field_tag "promedio[to]",    params.dig(:promedio, :to) %>
 
           <%= hidden_field_tag :format,  params[:format] %>
           <%= hidden_field_tag :state,   params[:state] %>
@@ -136,8 +151,28 @@
                          checked: params.dig(:recaudacion, :period) == "last_year" %>
               <%= form.label :period, "Hace un año", value: "last_year" %>
             </div>
+
+            <div>
+              <%= form.radio_button :period, "custom",
+                    checked: params.dig(:recaudacion, :period) == "custom" %>
+              <%= form.label :period, "Personalizado", value: "custom" %>
+
+              <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
+                <div style="margin:15px;">
+                  <%= form.label :from, "Desde" %>
+                  <%= form.date_field :from, value: params.dig(:recaudacion, :from), style: "font-size: 16px;" %>
+                </div>
+                <div style="margin:15px;">
+                  <%= form.label :to, "Hasta" %>
+                  <%= form.date_field :to, value: params.dig(:recaudacion, :to), style: "font-size: 16px;" %>
+                </div>
+              </div>
+            </div>
+
+
           </div>
         </fieldset>
+
         <div style="display: inline-block;">
           <%= form.submit "Seleccionar período",
                         style: "
@@ -200,6 +235,12 @@
           <%= hidden_field_tag "recaudacion[period]",      params.dig(:recaudacion, :period) %>
           <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
           <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
+          <%= hidden_field_tag "recaudacion[from]",  params.dig(:recaudacion, :from) %>
+          <%= hidden_field_tag "recaudacion[to]",    params.dig(:recaudacion, :to) %>
+          <%= hidden_field_tag "productos[from]", params.dig(:productos, :from) %>
+          <%= hidden_field_tag "productos[to]",   params.dig(:productos, :to) %>
+          <%= hidden_field_tag "promedio[from]",  params.dig(:promedio, :from) %>
+          <%= hidden_field_tag "promedio[to]",    params.dig(:promedio, :to) %>
 
           <%= hidden_field_tag :format,  params[:format] %>
           <%= hidden_field_tag :state,   params[:state] %>
@@ -237,6 +278,26 @@
                          checked: params.dig(:ventas, :period) == "last_year"  %>
               <%= form.label :period, "Hace un año", value: "last_year" %>
             </div>
+
+
+            <div>
+              <%= form.radio_button :period, "custom",
+                    checked: params.dig(:ventas, :period) == "custom" %>
+              <%= form.label :period, "Personalizado", value: "custom" %>
+
+              <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
+                <div style="margin:15px;">
+                  <%= form.label :from, "Desde" %>
+                  <%= form.date_field :from, value: params.dig(:ventas, :from), style: "font-size: 16px;" %>
+                </div>
+                <div style="margin:15px;">
+                  <%= form.label :to, "Hasta" %>
+                  <%= form.date_field :to, value: params.dig(:ventas, :to), style: "font-size: 16px;" %>
+                </div>
+              </div>
+            </div>
+
+
           </div>
         </fieldset>
         <div style="display: inline-block;">
@@ -303,7 +364,12 @@
             <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
             <%= hidden_field_tag "recaudacion[period]",   params.dig(:recaudacion, :period) %>
             <%= hidden_field_tag "promedio[period]",    params.dig(:promedio, :period) %>
-
+            <%= hidden_field_tag "recaudacion[from]",  params.dig(:recaudacion, :from) %>
+            <%= hidden_field_tag "recaudacion[to]",    params.dig(:recaudacion, :to) %>
+            <%= hidden_field_tag "ventas[from]", params.dig(:ventas, :from) %>
+            <%= hidden_field_tag "ventas[to]",   params.dig(:ventas, :to) %>
+            <%= hidden_field_tag "promedio[from]",  params.dig(:promedio, :from) %>
+            <%= hidden_field_tag "promedio[to]",    params.dig(:promedio, :to) %>
 
             <%= hidden_field_tag :format,  params[:format] %>
             <%= hidden_field_tag :state,   params[:state] %>
@@ -341,6 +407,26 @@
                             checked: params.dig(:productos, :period) == "last_year"   %>
                 <%= form.label :period, "Hace un año", value: "last_year" %>
               </div>
+
+
+              <div>
+                <%= form.radio_button :period, "custom",
+                      checked: params.dig(:productos, :period) == "custom" %>
+                <%= form.label :period, "Personalizado", value: "custom" %>
+
+                <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
+                  <div style="margin:15px;">
+                    <%= form.label :from, "Desde" %>
+                    <%= form.date_field :from, value: params.dig(:productos, :from), style: "font-size: 16px;" %>
+                  </div>
+                  <div style="margin:15px;">
+                    <%= form.label :to, "Hasta" %>
+                    <%= form.date_field :to, value: params.dig(:productos, :to), style: "font-size: 16px;" %>
+                  </div>
+                </div>
+              </div>
+
+
             </div>
           </fieldset>
           <div style="display: inline-block;">
@@ -410,6 +496,12 @@
             <%= hidden_field_tag "ventas[period]",      params.dig(:ventas, :period) %>
             <%= hidden_field_tag "productos[period]",   params.dig(:productos, :period) %>
             <%= hidden_field_tag "recaudacion[period]",    params.dig(:recaudacion, :period) %>
+            <%= hidden_field_tag "recaudacion[from]",  params.dig(:recaudacion, :from) %>
+            <%= hidden_field_tag "recaudacion[to]",    params.dig(:recaudacion, :to) %>
+            <%= hidden_field_tag "productos[from]", params.dig(:productos, :from) %>
+            <%= hidden_field_tag "productos[to]",   params.dig(:productos, :to) %>
+            <%= hidden_field_tag "ventas[from]",  params.dig(:ventas, :from) %>
+            <%= hidden_field_tag "ventas[to]",    params.dig(:ventas, :to) %>
 
             <%= hidden_field_tag :format,  params[:format] %>
             <%= hidden_field_tag :state,   params[:state] %>
@@ -447,6 +539,26 @@
                                 checked: params.dig(:promedio, :period) == "last_year"  %>
                 <%= form.label :period, "Hace un año", value: "last_year" %>
               </div>
+
+
+              <div>
+                <%= form.radio_button :period, "custom",
+                      checked: params.dig(:promedio, :period) == "custom" %>
+                <%= form.label :period, "Personalizado", value: "custom" %>
+
+                <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
+                  <div style="margin:15px;">
+                    <%= form.label :from, "Desde" %>
+                    <%= form.date_field :from, value: params.dig(:promedio, :from), style: "font-size: 16px;" %>
+                  </div>
+                  <div style="margin:15px;">
+                    <%= form.label :to, "Hasta" %>
+                    <%= form.date_field :to, value: params.dig(:promedio, :to), style: "font-size: 16px;" %>
+                  </div>
+                </div>
+              </div>
+
+
             </div>
           </fieldset>
           <div style="display: inline-block;">

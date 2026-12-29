@@ -12,7 +12,7 @@ class Backstore::ReportsController < ApplicationController
   # •  Cantidad de productos vendidos [*]
   #
   # Análisis de ventas
-  #   Específico de los productos!!
+  #  (Específico de los productos!!)
   # • Ventas por tipo de producto (CD / Vinilo) [*] [ ] (ya está en métricas... hacer algo parecido a lo que esta en métricas (cant. productos) pero con un grafico de torta que muestre porcentajes. Y además de la cantidad de productos para cada género, podría poner el total recaudado por género, analizando por item en vez de por venta.)
   # • Ventas por género musical [*] [ ] (ya está en métricas...)
   # • Top 5 productos más vendidos
@@ -25,7 +25,9 @@ class Backstore::ReportsController < ApplicationController
   #
   # Filtros obligatorios
   # El usuario debe poder filtrar los reportes por:
-  # • Fecha desde / hasta [*]
+  # • Fecha desde / hasta [*] (no es especificamente desde-hasta... ver que hacer)
+  #   (como los scopes son con un range,
+  #     se podría hacer un botón para custom desde-hasta y que permita elegir si agrupar by_day o by_month)
   # • Tipo de producto [*]
   # • Género [*]
   # • (Opcional recomendado) empleado que realizó la venta [*]
@@ -61,23 +63,55 @@ class Backstore::ReportsController < ApplicationController
     @sales = @sales.valid_sales_seller_filter(params[:user_id])
 
     # •  Total recaudado en un período
-    @data_recaudacion_por_periodo = total_recaudado(params.dig(:recaudacion, :period), @sales)
+    from, to, gran = resolve_period(:recaudacion)
+    @data_recaudacion_por_periodo  = @sales.income_in_period(from, to, gran)
     @total_recaudacion_por_periodo = @data_recaudacion_por_periodo.values.sum
 
     # •  Cantidad de ventas realizadas
-    @data_cantidad_de_ventas_por_periodo = cantidad_ventas(params.dig(:ventas, :period), @sales)
+    from, to, gran = resolve_period(:ventas)
+    @data_cantidad_de_ventas_por_periodo = @sales.sales_count_in_period(from, to, gran)
     @total_cantidad_de_ventas_por_periodo = @data_cantidad_de_ventas_por_periodo.values.sum
 
     # •  Cantidad de productos vendidos
-    @data_cantidad_de_productos_vendidos = cantidad_productos(params.dig(:productos, :period), @sales)
+    from, to, gran = resolve_period(:productos)
+    @data_cantidad_de_productos_vendidos = @sales.products_sold_in_period(from, to, gran)
     @total_cantidad_de_productos_vendidos = @data_cantidad_de_productos_vendidos.values.sum
 
     # •  Promedio de importe por venta
-    @data_promedio_de_importe_por_venta = promedio_importe(params.dig(:promedio, :period), @sales)
+    from, to, granularity = resolve_period(:promedio)
+    recaudacion = @sales.income_in_period(from, to, granularity)
+    cantidad = @sales.sales_count_in_period(from, to, granularity)
+    @data_promedio_de_importe_por_venta = merge_sales(recaudacion, cantidad)
   end
 
   def analysis
     @data = { "2026-01-01" => 5, "2026-02-01" => 8, "2026-03-01" => 12, "2026-04-01" => 15, "2026-05-01" => 10, "2026-06-01" => 9 }
+    #
+    #  Análisis de ventas
+    #  (Específico de los productos!!)
+
+    # • Ventas por tipo de producto (CD / Vinilo) [*] [ ] (ya está en métricas... hacer algo parecido a lo que esta en métricas (cant. productos) pero con un grafico de torta que muestre porcentajes. Y además de la cantidad de productos para cada género, podría poner el total recaudado por género, analizando por item en vez de por venta.)
+    #   @data_cantidad_items_vendidos_por_formato
+    #   Gráfico de torta
+    #   Fijo (Sin filtros)
+    #   Se puede aplicar filtro fecha desde-hasta o por período.
+    #
+    @data_vendidos_por_formato = @sales.items_sold_by_format
+
+
+    # • Ventas por género musical [*] [ ] (ya está en métricas...)
+    #   @data_cantidad_items_vendidos_por_genero
+    #   Gráfico de torta
+    #   Fijo (Sin filtros)
+    #   Se puede aplicar filtro fecha desde-hasta o por período.
+    # @data_vendidos_por_genero = @sales.items_sold_by_genre
+
+    # • Top 5 productos más vendidos
+    #   @data_top_cinco
+    #   ya está el scope scope :top_sold, ->(limit = 10) dentro de disk.rb
+    #   solo es cuestión de parametrizar el limite a 5
+    #   Pero...
+    #   ¿Se podrá filtrar por filtros generales + filtros por períodos + filtros desde-hasta?
   end
 
   private
@@ -90,86 +124,43 @@ class Backstore::ReportsController < ApplicationController
     authorize! :read, Sale
   end
 
-  def total_recaudado(params, sales)
-    case params
-    when "last_week"
-      sales.last_week_income
-    when "last_month"
-      sales.last_month_income
-    when "last_three_months"
-      sales.last_three_months_income
-    when "last_six_months"
-      sales.last_six_months_income
-    when "last_year"
-      sales.last_year_income
-    else
-      # default = "all_time"
-      sales.all_time_income
-    end
+  def resolve_period(scope)
+      # Params contiene la fecha en formato String: "yyyy-mm-dd"
+      period = params.dig(scope, :period).presence || "all_time"
+
+      case period
+      when "last_week"
+          [ 1.week.ago.midnight, Time.now, :day ]
+      when "last_month"
+          [ 1.month.ago.midnight, Time.now, :day ]
+      when "last_three_months"
+          [ 3.months.ago.midnight, Time.now, :month ]
+      when "last_six_months"
+          [ 6.months.ago.midnight, Time.now, :month ]
+      when "last_year"
+          [ 1.year.ago.midnight, Time.now, :month ]
+      when "custom"
+          from = parse_date(params.dig(scope, :from))
+          to = parse_date(params.dig(scope, :to))
+          return [ nil, nil, :month ] unless from && to && from <= to
+          if (to - from).to_i > 60
+            granularity = :month
+          else
+            granularity = :day
+          end
+          [ from.midnight, to.midnight, granularity ]
+      else
+        [ nil, nil, :month ] # all_time
+      end
   end
 end
 
-def cantidad_ventas(params, sales)
-  case params
-  when "last_week"
-    sales.last_week_sales_count
-  when "last_month"
-    sales.last_month_sales_count
-  when "last_three_months"
-    sales.last_three_months_sales_count
-  when "last_six_months"
-    sales.last_six_months_sales_count
-  when "last_year"
-    sales.last_year_sales_count
-  else
-    # default = "all_time"
-    sales.all_time_sales_count
-  end
-  end
-
-  def cantidad_productos(params, sales)
-    case params
-    when "last_week"
-      sales.last_week_products_sold
-    when "last_month"
-      sales.last_month_products_sold
-    when "last_three_months"
-      sales.last_three_months_products_sold
-    when "last_six_months"
-      sales.last_six_months_products_sold
-    when "last_year"
-      sales.last_year_products_sold
-    else
-      # default = "all_time"
-      sales.all_time_products_sold
+    def parse_date(date)
+      return nil if date.blank?
+      Date.parse(date.to_s)
+    rescue ArgumentError
+      nil
     end
-  end
-
-  def promedio_importe(params, sales)
-    case params
-    when "last_week"
-      cantidad = @sales.last_week_sales_count
-      recaudacion = @sales.last_week_income
-    when "last_month"
-      cantidad = @sales.last_month_sales_count
-      recaudacion = @sales.last_month_income
-    when "last_three_months"
-      cantidad = @sales.last_three_months_sales_count
-      recaudacion = @sales.last_three_months_income
-    when "last_six_months"
-      cantidad = @sales.last_six_months_sales_count
-      recaudacion = @sales.last_six_months_income
-    when "last_year"
-      cantidad = @sales.last_year_sales_count
-      recaudacion = @sales.last_year_income
-    else
-      # default = "all_time"
-      cantidad = @sales.all_time_sales_count
-      recaudacion = @sales.all_time_income
-    end
-
-    merge_sales(recaudacion, cantidad)
-  end
 
   def merge_sales(recaudacion, cantidad)
     recaudacion.merge(cantidad) do |k, recaudacion, cantidad|

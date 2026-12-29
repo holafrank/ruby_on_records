@@ -55,73 +55,67 @@ class Sale < ApplicationRecord
 
   # === Scopes - Períodos === #
 
-  # Ultima semana
-  scope :last_week_sales, -> { group_by_day(:created_at, range: 1.weeks.ago.midnight..Time.now) }
-  # Ultimo mes
-  scope :last_month_sales, -> { group_by_day(:created_at, range: 1.months.ago.midnight..Time.now) }
-  # Ultimo trimestre
-  scope :last_three_months_sales, -> { group_by_month(:created_at, range: 3.months.ago.midnight..Time.now) }
-  # Ultimos seis meses
-  scope :last_six_months_sales, -> { group_by_month(:created_at, range: 6.months.ago.midnight..Time.now) }
-  # Ultimo año
-  scope :last_year_sales, -> { group_by_month(:created_at, range: 1.years.ago.midnight..Time.now) }
-  # Historico
-  scope :all_time_sales, -> { group_by_month(:created_at) }
-
-  # === Scopes - Métricas === #
-
-  # data: @data_recaudacion_por_periodo
-  scope :last_week_income, -> { last_week_sales.sum(:total) }
-  scope :last_month_income, -> { last_month_sales.sum(:total) }
-  scope :last_three_months_income, -> { last_three_months_sales.sum(:total) }
-  scope :last_six_months_income, -> { last_six_months_sales.sum(:total) }
-  scope :last_year_income, -> { last_year_sales.sum(:total) }
-  scope :all_time_income, -> { all_time_sales.sum(:total) }
-
-  # data: @data_cantidad_de_ventas_por_periodo
-  scope :last_week_sales_count, -> { last_week_sales.count }
-  scope :last_month_sales_count, -> { last_month_sales.count }
-  scope :last_three_months_sales_count, -> { last_three_months_sales.count }
-  scope :last_six_months_sales_count, -> { last_six_months_sales.count }
-  scope :last_year_sales_count, -> { last_year_sales.count }
-  scope :all_time_sales_count, -> { all_time_sales.count }
-
-  # data: @data_cantidad_de_productos_vendidos
-  scope :valid_sales_with_items, -> { valid_sales.joins(:items) }
-  scope :last_week_products_sold, -> {
-    valid_sales_with_items.group_by_day("sales.created_at", range: 1.weeks.ago.midnight..Time.now).sum(:amount)
-  }
-  scope :last_month_products_sold, -> {
-    valid_sales_with_items.group_by_day("sales.created_at", range: 1.months.ago.midnight..Time.now).sum(:amount)
-  }
-  scope :last_three_months_products_sold, -> {
-    valid_sales_with_items.group_by_month("sales.created_at", range: 3.months.ago.midnight..Time.now).sum(:amount)
-  }
-  scope :last_six_months_products_sold, -> {
-    valid_sales_with_items.group_by_month("sales.created_at", range: 6.months.ago.midnight..Time.now).sum(:amount)
-  }
-  scope :last_year_products_sold, -> {
-    valid_sales_with_items.group_by_month("sales.created_at", range: 1.years.ago.midnight..Time.now).sum(:amount)
-  }
-  scope :all_time_products_sold, -> {
-    valid_sales_with_items.group_by_month("sales.created_at").sum(:amount)
+  scope :grouped_by_period, ->(from, to, granularity = :day) {
+    if from && to
+      if granularity == :month
+        group_by_month(:created_at, range: from..to)
+      else
+        group_by_day(:created_at, range: from..to)
+      end
+    else
+      group_by_month(:created_at)
+    end
   }
 
-  # === Scopes - Filtros generales === #
-
-  scope :valid_sales_genre_filter, ->(genre_id) {
-    valid_sales.joins(items: { disk: :genres }).where(genres: { id: genre_id }) if genre_id.present?
+  scope :grouped_by_period_with_items, ->(from, to, granularity = :day) {
+    if from && to
+      if granularity == :month
+        group_by_month("sales.created_at", range: from..to)
+      else
+        group_by_day("sales.created_at", range: from..to)
+      end
+    else
+      group_by_month("sales.created_at")
+    end
   }
 
-  scope :valid_sales_state_filter, ->(state) {
-    valid_sales.joins(items: :disk).merge(Disk.state_filter(state)) if state.present? && %w[Nuevo Usado].include?(state)
-  }
+    # === Scopes - Métricas === #
 
-  scope :valid_sales_format_filter, ->(format) {
-    valid_sales.joins(items: :disk).merge(Disk.format_filter(format)) if format.present? && %w[CD Vinilo].include?(format)
-  }
+    # data: @data_recaudacion_por_periodo
+    scope :income_in_period, ->(from, to, granularity = :day) { grouped_by_period(from, to, granularity).sum(:total) }
 
-  scope :valid_sales_seller_filter, ->(user_id) { where(user: user_id) if user_id.present? }
+    # data: @data_cantidad_de_ventas_por_periodo
+    scope :sales_count_in_period, ->(from, to, granularity = :day) { grouped_by_period(from, to, granularity).count }
+
+    # data: @data_cantidad_de_productos_vendidos
+    scope :valid_sales_with_items, -> { valid_sales.joins(:items) }
+
+    scope :products_sold_in_period, ->(from, to, granularity = :day) {
+      valid_sales_with_items.grouped_by_period_with_items(from, to, granularity).sum(:amount)
+    }
+
+
+    # === Scopes - Filtros generales === #
+
+    scope :valid_sales_genre_filter, ->(genre_id) {
+      valid_sales.joins(items: { disk: :genres }).where(genres: { id: genre_id }) if genre_id.present?
+    }
+
+    scope :valid_sales_state_filter, ->(state) {
+      valid_sales.joins(items: :disk).merge(Disk.state_filter(state)) if state.present? && %w[Nuevo Usado].include?(state)
+    }
+
+    scope :valid_sales_format_filter, ->(format) {
+      valid_sales.joins(items: :disk).merge(Disk.format_filter(format)) if format.present? && %w[CD Vinilo].include?(format)
+    }
+
+    scope :valid_sales_seller_filter, ->(user_id) { where(user: user_id) if user_id.present? }
+
+
+    # === Scopes - Análisis === #
+
+    scope :items_sold_by_format, -> { joins(items: :disk).group(:format).count }
+  # scope :items_sold_by_genre, -> { joins(items: :disk).group(:genre).count }
 
   # === Métodos de instancia === #
 

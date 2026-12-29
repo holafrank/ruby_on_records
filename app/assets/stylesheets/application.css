@@ -42,6 +42,15 @@ button {
     font-family: monospace;
 }
 
+.custom-period-fields {
+    display: none;
+}
+
+fieldset:has(input[type="radio"][value="custom"]:checked)
+    .custom-period-fields {
+    display: grid;
+}
+
 th {
     background-color: #b92621;
     color: #f9efdb;
