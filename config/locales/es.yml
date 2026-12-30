@@ -3,6 +3,9 @@
 # Retrieved 2026-01-21, License - CC BY-SA 4.0
 
 es:
+  date:
+    formats:
+      default: "%d/%m/%Y"
   number:
     currency:
       format:

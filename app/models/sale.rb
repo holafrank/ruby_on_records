@@ -115,7 +115,31 @@ class Sale < ApplicationRecord
 
     # === Scopes - Análisis === #
 
-    scope :items_sold_by_format, -> { joins(items: :disk).group(:format).count }
+    scope :items_sold_by_format_pie_chart, ->(from = nil, to = nil) {
+      if from && to
+        joins(items: :disk).where(sales: { created_at: from..to }).group("disks.format").sum("items.amount")
+      else
+        joins(items: :disk).group("disks.format").sum("items.amount")
+      end
+    }
+
+    # Devuelve { "CD" => { fecha => count }, "Vinilo" => { fecha => count } }
+    # Chartkick lo interpreta como dos series en el mismo line_chart.
+    # <%= line_chart Feat.group(:goal_id).group_by_week(:created_at).count %>
+    # <%= line_chart [
+    #  {name: "Workout", data: {"2026-01-01" => 3, "2026-01-02" => 4}},
+    #  {name: "Call parents", data: {"2026-01-01" => 5, "2026-01-02" => 3}}
+    # ] %>
+    scope :items_sold_by_format_line_chart, ->(from, to, granularity = :day) {
+      %w[CD Vinilo].index_with do |format|
+        q = joins(items: :disk).where(disks: { format: format })
+        q = q.where(sales: { created_at: from..to }) if from && to
+        q.grouped_by_period_with_items(from, to, granularity).sum("items.amount")
+      end
+    }
+
+
+
     scope :items_sold_by_genre, -> { joins(items: { disk: :genres }).group(:genre_name).count }
 
   # === Métodos de instancia === #
