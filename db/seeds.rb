@@ -274,41 +274,42 @@ sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2024-11-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2),
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2024-11-08 16:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2024-12-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2024-12-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2024-12-23 13:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2024-12-23 13:45"))
 
 sale = Sale.new(
   user: empleado,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2024-12-18 19:55"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1),
@@ -316,197 +317,196 @@ sale = Sale.new(
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2024-12-18 19:55"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-01-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-01-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-02-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-02-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-02-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-02-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-03-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 2),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-03-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-03-18 10:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-03-18 10:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-03-20 10:30"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2),
     Item.new(disk: Disk.find_by!(title: "Jessico"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-03-20 10:30"))
 
 sale = Sale.new(
   user: gerente,
   client: chaka,
   cancelled: false,
+  created_at: Time.zone.parse("2025-05-20 16:55"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-05-20 16:55"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-04-18 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 3)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-04-18 16:45"))
 
 sale = Sale.new(
   user: gerente,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-06-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-06-08 16:45"))
 
 sale = Sale.new(
   user: gerente,
   client: chaka,
   cancelled: false,
+  created_at: Time.zone.parse("2025-06-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-06-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-07-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-07-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2025-08-15 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-08-15 16:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-09-09 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-09-09 15:45"))
-
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-10-09 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-10-09 15:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-11-08 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-11-08 15:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-12-09 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-12-09 15:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2025-12-29 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 2),
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
@@ -514,147 +514,143 @@ sale = Sale.new(
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2025-12-29 15:45"))
-
-
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2026-03-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "The Red"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-03-08 16:45"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2026-03-08 16:43"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-03-08 16:43"))
 
 sale = Sale.new(
   user: empleado,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2026-03-09 10:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-03-09 10:45"))
 
 sale = Sale.new(
   user: empleado,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2026-04-04 13:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-04-04 13:45"))
 
 sale = Sale.new(
   user: gerente,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2026-04-08 14:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-04-08 14:45"))
 
 sale = Sale.new(
   user: gerente,
   client: chaka,
   cancelled: false,
+  created_at: Time.zone.parse("2026-04-18 16:55"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 2)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-04-18 16:55"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2026-04-08 16:43"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-04-08 16:43"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2026-06-08 16:43"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-06-08 16:43"))
 
 sale = Sale.new(
   user: empleado,
   client: pink,
   cancelled: false,
+  created_at: Time.zone.parse("2026-06-18 16:43"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-06-18 16:43"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2026-08-08 15:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 1),
     Item.new(disk: Disk.find_by!(title: "Yours Truly, Angry Mob"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-08-08 15:45"))
-
 
 sale = Sale.new(
   user: gerente,
   client: chaka,
   cancelled: false,
+  created_at: Time.zone.parse("2026-09-18 17:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "Diamonds and Pearls"), amount: 3),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-09-18 17:45"))
 
 sale = Sale.new(
   user: gerente,
   client: wallas,
   cancelled: false,
+  created_at: Time.zone.parse("2026-11-08 16:45"),
   items: [
     Item.new(disk: Disk.find_by!(title: "I Got Dem Ol' Kozmic Blues Again Mama!"), amount: 3),
     Item.new(disk: Disk.find_by!(title: "Amapola del 66"), amount: 1)
   ]
 )
 sale.save!
-sale.update!(created_at: Time.zone.parse("2026-11-08 16:45"))
 
 
 p "* * * * * * * * * * * * * * * "

@@ -39,7 +39,8 @@ class Sale < ApplicationRecord
 
   # === Callbacks === #
   before_validation :set_defaults, :unify_items
-  before_save :calculate_total, :decrease_items_stock
+  before_create :decrease_items_stock
+  before_save :calculate_total
   after_save :calculate_total_reload
 
 
@@ -88,7 +89,7 @@ class Sale < ApplicationRecord
     scope :sales_count_in_period, ->(from, to, granularity = :day) { grouped_by_period(from, to, granularity).count }
 
     # data: @data_cantidad_de_productos_vendidos
-    scope :valid_sales_with_items, -> { valid_sales.joins(:items) }
+    scope :valid_sales_with_items, -> { joins(:items) }
 
     scope :products_sold_in_period, ->(from, to, granularity = :day) {
       valid_sales_with_items.grouped_by_period_with_items(from, to, granularity).sum(:amount)
@@ -97,25 +98,25 @@ class Sale < ApplicationRecord
 
     # === Scopes - Filtros generales === #
 
-    scope :valid_sales_genre_filter, ->(genre_id) {
-      valid_sales.joins(items: { disk: :genres }).where(genres: { id: genre_id }) if genre_id.present?
+    scope :genre_filter, ->(genre_id) {
+      joins(items: { disk: :genres }).where(genres: { id: genre_id }) if genre_id.present?
     }
 
-    scope :valid_sales_state_filter, ->(state) {
-      valid_sales.joins(items: :disk).merge(Disk.state_filter(state)) if state.present? && %w[Nuevo Usado].include?(state)
+    scope :state_filter, ->(state) {
+      joins(items: :disk).merge(Disk.state_filter(state)) if state.present? && %w[Nuevo Usado].include?(state)
     }
 
-    scope :valid_sales_format_filter, ->(format) {
-      valid_sales.joins(items: :disk).merge(Disk.format_filter(format)) if format.present? && %w[CD Vinilo].include?(format)
+    scope :format_filter, ->(format) {
+      joins(items: :disk).merge(Disk.format_filter(format)) if format.present? && %w[CD Vinilo].include?(format)
     }
 
-    scope :valid_sales_seller_filter, ->(user_id) { where(user: user_id) if user_id.present? }
+    scope :seller_filter, ->(user_id) { where(user: user_id) if user_id.present? }
 
 
     # === Scopes - Análisis === #
 
     scope :items_sold_by_format, -> { joins(items: :disk).group(:format).count }
-  # scope :items_sold_by_genre, -> { joins(items: :disk).group(:genre).count }
+    scope :items_sold_by_genre, -> { joins(items: { disk: :genres }).group(:genre_name).count }
 
   # === Métodos de instancia === #
 
@@ -220,7 +221,11 @@ class Sale < ApplicationRecord
   end
 
   def calculate_total
-    self.total = items.sum(&:price)
+    if cancelled?
+      0.0
+    else
+      self.total = items.sum(&:price)
+    end
   end
 
   def calculate_total_reload
