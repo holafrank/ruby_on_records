@@ -74,7 +74,7 @@ description: "El primer álbum en solitario de Janis Joplin fue un movimiento mu
 artist: "Janis Joplin",
 price: 20_000,
 stock: 70,
-format: "CD",
+format: "Vinilo",
 state: "Nuevo")
 disk.genres << Genre.find_or_create_by!(genre_name: "Blues")
 disk.genres << Genre.find_or_create_by!(genre_name: "Rock")

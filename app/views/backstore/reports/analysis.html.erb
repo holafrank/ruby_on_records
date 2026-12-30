@@ -4,7 +4,7 @@
 <div id="sales-analysis" class="container">
   <div id="por-tipo">
     <h3>Por tipo de producto</h3>
-    <p>Cantidad de ventas</p>
+    <p><span style="color: #1343a0;">• </span> Cantidad de ventas</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
       <%= form_with url: backstore_reports_analysis_path,
@@ -78,16 +78,28 @@
 
       <%= pie_chart @data_vendidos_por_formato_pie_chart, colors: [ "#b92621", "#1343a0" ] %>
 
-      <br>
-      <p>Evolución de ventas según el tipo de producto (CD / Vinilo) a lo largo del tiempo</p>
+      <br><br>
+      <p><span style="color: #1343a0;">• </span> Evolución de ventas según el tipo de producto (CD / Vinilo) a lo largo del tiempo</p>
 
 
     <br>
       <%= line_chart @data_vendidos_por_formato_line_chart, colors: [ "#b92621", "#1343a0" ] %>
       <br>
-        <p>• [...] CDs vendidos en el período (...) a (...)</p>
-        <p>• [...] vinilos vendidos en el período (...) a (...)</p>
-      <br>
+        <% if !@cantidad_CDs.nil? %>
+            <% if @cantidad_CDs == 1 %>
+              <p>• <%= @cantidad_CDs %> CD vendidos en el período seleccionado.</p>
+            <% else %>
+                <p>• <%= @cantidad_CDs %> CDs vendidos en el período seleccionado.</p>
+            <% end %>
+        <% end %>
+
+        <% if !@cantidad_vinilos.nil? %>
+          <% if @cantidad_vinilos == 1 %>
+            <p>• <%= @cantidad_vinilos %> vinilo vendidos en el período seleccionado.</p>
+          <% else %>
+              <p>• <%= @cantidad_vinilos %> vinilos vendidos en el período seleccionado.</p>
+          <% end %>
+        <% end %>
 
     </article>
     <br>

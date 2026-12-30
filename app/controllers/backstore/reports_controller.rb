@@ -103,6 +103,8 @@ class Backstore::ReportsController < ApplicationController
     @data_vendidos_por_formato_line_chart =
       align_series_dates(@sales.items_sold_by_format_line_chart(from, to, granularity))
       .map { |name, data| { name: name, data: data } }
+    @cantidad_CDs = @data_vendidos_por_formato_pie_chart["CD"]
+    @cantidad_vinilos = @data_vendidos_por_formato_pie_chart["Vinilo"]
 
     # • Ventas por género musical
     #   @data_cantidad_items_vendidos_por_genero
