@@ -138,9 +138,32 @@ class Sale < ApplicationRecord
       end
     }
 
+    # Pie chart: { genre_name => count }. Sin límite — el controlador agrupa "Otros".
+    scope :items_sold_by_genre_pie_chart, ->(from = nil, to = nil) {
+      q = joins(items: { disk: :genres })
+      q = q.where(sales: { created_at: from..to }) if from && to
+      q = q.order("SUM(items.amount) DESC")
+      q.group("genres.genre_name").sum("items.amount")
+    }
 
+    # Top N géneros por cantidad en el período (para line chart).
+    scope :top_genres_in_period, ->(from = nil, to = nil, limit = 5) {
+      q = joins(items: { disk: :genres })
+      q = q.where(sales: { created_at: from..to }) if from && to
+      q.group("genres.genre_name")
+       .order("SUM(items.amount) DESC")
+       .limit(limit)
+       .pluck("genres.genre_name")
+    }
 
-    scope :items_sold_by_genre, -> { joins(items: { disk: :genres }).group(:genre_name).count }
+    # Line chart: { genre_name => { fecha => count } } para los géneros dados.
+    scope :items_sold_by_genre_line_chart, ->(genre_names, from = nil, to = nil, granularity = :day) {
+      genre_names.index_with do |genre_name|
+        q = joins(items: { disk: :genres }).where(genres: { genre_name: genre_name })
+        q = q.where(sales: { created_at: from..to }) if from && to
+        q.grouped_by_period_with_items(from, to, granularity).sum("items.amount")
+      end
+    }
 
   # === Métodos de instancia === #
 

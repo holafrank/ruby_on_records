@@ -7,7 +7,8 @@ class Backstore::ReportsController < ApplicationController
                 :make_message_state,
                 :make_message_state_plural,
                 :make_message_seller,
-                :make_message_genre
+                :make_message_genre,
+                :group_top_genres
 
   # Funcionalidades requeridas
   # El módulo de reportes deberá incluir:
@@ -112,6 +113,23 @@ class Backstore::ReportsController < ApplicationController
     #   Fijo (Sin filtros generales)
     #   Se puede aplicar filtro fecha desde-hasta o por período.
     # @data_vendidos_por_genero = @sales.items_sold_by_genre
+    # • Ventas por género musical
+    #
+    from, to, granularity = resolve_period(:productogenero)
+    @data_vendidos_por_genero_pie_chart = group_top_genres(
+      @sales.items_sold_by_genre_pie_chart(from, to),
+      limit: 10
+    )
+    @top_genres = @sales.top_genres_in_period(from, to, 5)
+    @data_vendidos_por_genero_line_chart =
+      align_series_dates(
+        @sales.items_sold_by_genre_line_chart(@top_genres, from, to, granularity)
+      ).map { |name, data| { name: name, data: data } }
+    @total_de_productos_vendidos = @sales.products_sold_in_period(from, to, granularity).values.sum
+
+
+
+
 
     # • Ventas por empleado que la efectuó
     #   @data_cantidad_items_vendidos_por_genero
@@ -226,4 +244,15 @@ def align_series_dates(data)
   end
   data
 end
+
+# Agrupa un hash { label => count } en top (limit-1) + "Otros".
+def group_top_genres(hash, limit: 10)
+  return hash if hash.size <= limit
+  sorted = hash.sort_by { |_, v| -v }
+  top = sorted.first(limit - 1).to_h
+  rest = sorted[(limit - 1)..].sum { |_, v| v }
+  top["Otros"] = rest if rest > 0
+  top
+end
+
 end

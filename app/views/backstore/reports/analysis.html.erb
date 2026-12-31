@@ -1,15 +1,20 @@
 
 <h1 class="container">Análisis de ventas</h1>
+<br>
 
 <div id="sales-analysis" class="container">
   <div id="por-tipo">
     <h3>Por tipo de producto</h3>
-    <p><span style="color: #1343a0;">• </span> Cantidad de ventas</p>
+    <p><span style="color: #b92621;">• </span> Cantidad de ventas</p>
 
     <article style="background-color: #f9efdb; padding: 1.25rem; ">
       <%= form_with url: backstore_reports_analysis_path,
           method: :get, scope: "ventasformato" do |form| %>
         <fieldset>
+
+          <%= hidden_field_tag "productogenero[period]",params.dig(:productogenero, :period) %>
+          <%= hidden_field_tag "productogenero[from]",  params.dig(:productogenero, :from) %>
+          <%= hidden_field_tag "productogenero[to]",    params.dig(:productogenero, :to) %>
 
           <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
             <div>
@@ -79,32 +84,21 @@
       <%= pie_chart @data_vendidos_por_formato_pie_chart, colors: [ "#b92621", "#1343a0" ] %>
 
       <br><br>
-      <p><span style="color: #1343a0;">• </span> Evolución de ventas según el tipo de producto (CD / Vinilo) a lo largo del tiempo</p>
+      <p><span style="color: #b92621;">• </span> Evolución de ventas según el tipo de producto (CD / Vinilo) a lo largo del tiempo</p>
 
 
     <br>
       <%= line_chart @data_vendidos_por_formato_line_chart, colors: [ "#b92621", "#1343a0" ] %>
       <br>
         <% if !@cantidad_CDs.nil? %>
-            <% if @cantidad_CDs == 1 %>
-              <p>• <%= @cantidad_CDs %> CD vendidos en el período seleccionado.</p>
-            <% else %>
-                <p>• <%= @cantidad_CDs %> CDs vendidos en el período seleccionado.</p>
-            <% end %>
+              <p><span style="color: #b92621;">• </span> <%= @cantidad_CDs %> CD<%= "s" if @cantidad_CDs != 1 %>  vendido<%= "s" if @cantidad_CDs != 1 %> en el período seleccionado.</p>
         <% end %>
 
         <% if !@cantidad_vinilos.nil? %>
-          <% if @cantidad_vinilos == 1 %>
-            <p>• <%= @cantidad_vinilos %> vinilo vendidos en el período seleccionado.</p>
-          <% else %>
-              <p>• <%= @cantidad_vinilos %> vinilos vendidos en el período seleccionado.</p>
-          <% end %>
+            <p><span style="color: #1343a0;">• </span> <%= @cantidad_vinilos %> vinilo<%= "s" if @cantidad_vinilos != 1 %> vendido<%= "s" if @cantidad_vinilos != 1 %> en el período seleccionado.</p>
         <% end %>
-
     </article>
     <br>
-
-
     </div>
   </div>
 
@@ -112,94 +106,116 @@
   <br>
 
 
-    <div id="por-genero" class="container">
-      <h3>Por género musical</h3>
+<div id="por-genero" class="container">
 
-      <p>Cantidad de ventas</p>
+  <h3>Por género musical</h3>
 
-      <article style="background-color: #f9efdb; padding: 1.25rem; ">
+  <p><span style="color: #b92621;">• </span> Cantidad de discos vendidos según los géneros musicales a los que pertenecen.</p>
+  <p><span style="color: #b92621;">• Aclaración: </span> Un disco puede pertenecer a uno o más géneros, por lo que la suma de los items puede superar el total de discos vendidos.</p>
 
-      <%= form_with url: backstore_reports_analysis_path,
-          method: :get, scope: "por-genero" do |form| %>
-        <fieldset>
+  <article style="background-color: #f9efdb; padding: 1.25rem; ">
 
-          <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-            <div>
-              <%= form.radio_button :period, "all_time",
-                        checked: (params.dig(:productogenero, :period).presence || "all_time") == "all_time" %>
-              <%= form.label :period, "Histórico", value: "all_time" %>
-            </div>
-            <div>
-              <%= form.radio_button :period, "last_week",
-                       checked: params.dig(:productogenero, :period) == "last_week" %>
-              <%= form.label :period, "Hace 7 días", value: "last_week" %>
-            </div>
-            <div>
-              <%= form.radio_button :period, "last_month",
-                         checked: params.dig(:productogenero, :period) == "last_month" %>
-              <%= form.label :period, "Hace 30 días", value: "last_month" %>
-            </div>
-            <div>
-              <%= form.radio_button :period, "last_three_months",
-                         checked: params.dig(:productogenero, :period) == "last_three_months" %>
-              <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
-            </div>
-            <div>
-              <%= form.radio_button :period, "last_six_months",
-                         checked: params.dig(:productogenero, :period) == "last_six_months" %>
-              <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
-            </div>
-            <div>
-              <%= form.radio_button :period, "last_year",
-                         checked: params.dig(:productogenero, :period) == "last_year" %>
-              <%= form.label :period, "Hace un año", value: "last_year" %>
-            </div>
+  <%= form_with url: backstore_reports_analysis_path,
+      method: :get, scope: "productogenero" do |form| %>
 
-            <div>
-              <%= form.radio_button :period, "custom",
-                    checked: params.dig(:productogenero, :period) == "custom" %>
-              <%= form.label :period, "Personalizado", value: "custom" %>
+    <fieldset>
 
-              <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
-                <div style="margin:15px;">
-                  <%= form.label :from, "Desde" %>
-                  <%= form.date_field :from, value: params.dig(:productogenero, :from), style: "font-size: 16px;" %>
-                </div>
-                <div style="margin:15px;">
-                  <%= form.label :to, "Hasta" %>
-                  <%= form.date_field :to, value: params.dig(:productogenero, :to), style: "font-size: 16px;" %>
-                </div>
-              </div>
+      <%= hidden_field_tag "ventasformato[period]",params.dig(:ventasformato, :period) %>
+      <%= hidden_field_tag "ventasformato[from]",  params.dig(:ventasformato, :from) %>
+      <%= hidden_field_tag "ventasformato[to]",    params.dig(:ventasformato, :to) %>
+
+      <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div>
+          <%= form.radio_button :period, "all_time",
+                    checked: (params.dig(:productogenero, :period).presence || "all_time") == "all_time" %>
+          <%= form.label :period, "Histórico", value: "all_time" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "last_week",
+                   checked: params.dig(:productogenero, :period) == "last_week" %>
+          <%= form.label :period, "Hace 7 días", value: "last_week" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "last_month",
+                     checked: params.dig(:productogenero, :period) == "last_month" %>
+          <%= form.label :period, "Hace 30 días", value: "last_month" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "last_three_months",
+                     checked: params.dig(:productogenero, :period) == "last_three_months" %>
+          <%= form.label :period, "Hace 3 meses", value: "last_three_months" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "last_six_months",
+                     checked: params.dig(:productogenero, :period) == "last_six_months" %>
+          <%= form.label :period, "Hace 6 meses", value: "last_six_months" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "last_year",
+                     checked: params.dig(:productogenero, :period) == "last_year" %>
+          <%= form.label :period, "Hace un año", value: "last_year" %>
+        </div>
+        <div>
+          <%= form.radio_button :period, "custom",
+                checked: params.dig(:productogenero, :period) == "custom" %>
+          <%= form.label :period, "Personalizado", value: "custom" %>
+          <div class="custom-period-fields" style="grid-template-columns: repeat(2, 1fr);">
+            <div style="margin:15px;">
+              <%= form.label :from, "Desde" %>
+              <%= form.date_field :from, value: params.dig(:productogenero, :from), style: "font-size: 16px;" %>
+            </div>
+            <div style="margin:15px;">
+              <%= form.label :to, "Hasta" %>
+              <%= form.date_field :to, value: params.dig(:productogenero, :to), style: "font-size: 16px;" %>
             </div>
           </div>
-        </fieldset>
-        <div style="display: inline-block;">
-          <%= form.submit "Seleccionar período",
-                        style: "
-                          background-color: #1343a0;
-                          color: white;
-                          font-family: monospace;
-                          font-size: 18px;
-                          min-width: auto;
-                          width: auto;
-                          display: inline-block;
-                        " %>
         </div>
-      <% end %>
+      </div>
+    </fieldset>
 
-
-
-      <%= pie_chart @data, colors: [ "#F5B7A8", "#F38F79", "#C52F21", "#5C160D", "#1C0D06", "#b92621" ] %>
-      </article>
-      <br>
-
-      <article style="background-color: #f9efdb; padding: 1.25rem; ">
-      <p>Evolución de ventas según el género musical a lo largo del tiempo</p>
-      <button>Seleccionar período</button>
-      <%= line_chart @data %>
-      </article>
-      <br>
+    <div style="display: inline-block;">
+      <%= form.submit "Seleccionar período",
+                    style: "
+                      background-color: #1343a0;
+                      color: white;
+                      font-family: monospace;
+                      font-size: 18px;
+                      min-width: auto;
+                      width: auto;
+                      display: inline-block;
+                    " %>
     </div>
+
+  <% end %>
+
+
+  <%= pie_chart @data_vendidos_por_genero_pie_chart,
+    colors: [ "#F8DCD6", "#F5A390", "#F17961", "#D93526", "#AF291D", "#72170F", "#45150C", "#1C0D06", "#b92621", "#1343a0" ] %>
+
+  <br><br>
+
+  <p><span style="color: #b92621;">• </span> Evolución de ventas según el género musical a lo largo del tiempo</p>
+
+  <%= line_chart @data_vendidos_por_genero_line_chart,
+    colors: [ "#F06048", "#861D13", "#1C0D06", "#b92621", "#1343a0" ]   %>
+
+  <br>
+  <p><span style="color: #b92621;">• Un mismo disco puede pertenecer a varios géneros, por lo que la suma por género puede superar el total de discos vendidos.</span></p>
+  <% if @top_genres.present? %>
+    <% if !@total_de_productos_vendidos.nil? && @total_de_productos_vendidos > 1 %>
+      <p><span style="color: #b92621;">• </span>De los <%= @total_de_productos_vendidos %> discos vendidos en este período:</p>
+    <% end %>
+    <% @top_genres.each do |genre| %>
+      <% count = @data_vendidos_por_genero_pie_chart[genre].to_i %>
+      <p style="padding-left: 1rem;">
+        <span style="color: #1343a0;">• </span><%= count %> pertenece<%= "n" if count != 1 %> al género <%= genre %>.
+      </p>
+    <% end %>
+  <% end %>
+  </article>
+
+  <br>
+</div>
 
 
 
